@@ -637,27 +637,6 @@ textarea{width:100%;box-sizing:border-box;border-radius:14px;border:1px solid va
 .mega .btn{max-width:100%;text-align:center}
 .mega .panel,.mega .stat{min-width:0}
 
-/* ---- v7.4 botón Optimizar y modo rendimiento ---- */
-#optbtn{min-height:40px;padding:.45rem .9rem;border-radius:999px;border:1px solid #ffffff3d;background:#ffffff14;color:var(--fg);font-size:13px;font-weight:800;letter-spacing:.3px;white-space:nowrap;touch-action:manipulation}
-#optbtn[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
-.bgpause *,.bgpause *::before,.bgpause *::after{animation-play-state:paused!important}
-.opt *,.opt *::before,.opt *::after{
-  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
-  animation-duration:.001ms!important;animation-delay:0s!important;animation-iteration-count:1!important;
-  transition-duration:0s!important;transition-delay:0s!important;scroll-behavior:auto!important;
-  text-shadow:none!important;filter:none!important}
-.opt body::after,.opt body::before{display:none!important}
-.opt body{background:#08080a}
-.opt .panel,.opt .stat,.opt .btn,.opt .modal,.opt .toast,.opt .tp,.opt .bm,.opt .lgc,.opt .ycard,.opt #mfab .mf-b,.opt #mfab .mf-i,.opt #optbtn{box-shadow:none!important}
-.opt .nav{background:#17171c!important;box-shadow:0 -1px 0 #ffffff1f!important}
-.opt .panel,.opt .stat{background:#15151a}
-.opt .modal-bg{background:#000000d9!important}
-.opt .pq-bg{background:#03050af2!important}
-.opt #mfab .mf-i{background:#1d1938!important}
-.opt .confetti,.opt .rays,.opt .sparks,.opt .fws,.opt .beam,.opt .siren,.opt .flash,.opt #ufx,.opt canvas.ufx{display:none!important}
-.opt .panel,.opt .stat{transform:none!important}
-.opt .lgc,.opt .tp,.opt .bm{content-visibility:auto;contain-intrinsic-size:auto 56px}
-
 </style>
 
 <div class="wrap">
@@ -6139,11 +6118,15 @@ window.__PX.m=function(){return {userBuy:userBuy,userSell:userSell,userSignFree:
    Al abrir el juego por primera vez después de actualizar, aparece un cuadro con lo que trae la versión nueva
    y lo que se quitó o cambió. Se muestra una sola vez por versión (queda anotado en este navegador) y se puede
    volver a ver desde Admin. Para la próxima versión: cambiá GAME_VERSION y completá NOVEDADES (nuevo, cambia, quita). */
-var GAME_VERSION='6.6';
+var GAME_VERSION='7.4';
 var NOVEDADES={
-  v:'6.6',
-  t:'PC Premium, arreglo del visor 3D y jugadores especiales desde Admin',
+  v:'7.4',
+  t:'Terminar temporada sin pausas (Ultra y Mega Ultra), Simular temporada desde Admin y especiales que se pueden quitar',
   nuevo:[
+    'Terminar temporada sin pausas (solo PC Ultra Premium y Mobile Mega Ultra Premium): el botón de arriba, la barra lateral, la pestaña Ultra Premium, Ctrl+K y el botón flotante del celular juegan todas las fechas que faltan de una sola vez, sin frenar en semifinales, finales ni sobornos.',
+    'Admin > Botón Simular temporada: en Web, PC, Mobile y PC Premium el botón "Simular temporada" se puede activar o desactivar desde Admin (viene desactivado). Activado funciona como antes: se frena en semifinales, finales y sobornos.',
+    'Admin > Jugadores especiales: ahora además de "Poner en mi club" hay un botón "Quitar de mi club" para Dylan Alejo, Optimusprime y Nehuen Alexander Linari. Dylan vuelve a Argentino de Merlo; los otros dos salen del juego y los podés volver a poner cuando quieras.',
+    '--- Versión 6.6 y anteriores ---',
     'Versión PC Premium (carpeta "PC Premium"): diseño completamente nuevo (paleta obsidiana con esmeralda y oro, tarjetas de vidrio, barra lateral renovada, tipografía y animaciones más cuidadas) y un software más rápido: las pantallas largas se dibujan solo cuando se ven, hay menos efectos pesados y el visor de partidos usa mejor la placa de video. Incluye buscador rápido con Ctrl+K (o "/") para saltar a cualquier sección.',
     'Admin > Jugadores especiales: botón "Poner en mi club" para Dylan Alejo (199), Optimusprime (666) y Nehuen Alexander Linari (999). Si el plantel está lleno se libera al de menor general y el especial entra al once.',
     'Penales en el visor: el que patea se pone detrás de la pelota en el punto penal, el arquero en el arco y todos los demás afuera del área.',
@@ -6166,6 +6149,9 @@ var NOVEDADES={
     'Socios del club (menú Socios): cantidad de socios, ánimo de la hinchada, 4 cuotas sociales, campañas de captación, ranking de los clubes más populares e historial. Los socios pagan cuota todas las semanas y se van o llegan según resultados, títulos y descensos.'
   ],
   cambia:[
+    'El botón "Simular temporada" ya no aparece de entrada en Web, PC, Mobile y PC Premium (se activa desde Admin). En PC Premium también se oculta "Simular hasta fin de temporada" de la pestaña Premium y de la barra lateral hasta que lo actives.',
+    'En Ultra y Mega Ultra, "Simular hasta fin de temporada" pasó a llamarse "Terminar temporada" y ya no se frena.',
+    '--- Versión 6.6 y anteriores ---',
     'Arreglo del visor de partidos (vista 2D y 3D): después de un gol, los dos equipos vuelven rápido a su propia mitad para el saque del medio (antes algunos jugadores se quedaban en la cancha rival y se veía gente de la otra cancha en lugar de los otros).',
     'Goles con más sentido: el remate va hacia los palos, el arquero se tira para el lado contrario cuando es gol, el festejo es más corto y el saque del medio lo hace el equipo que recibió el gol con más tiempo para acomodarse.',
     'Arreglo: el penal ya no se mostraba como un "comienza el partido" con todos en el círculo central.',
@@ -6175,6 +6161,8 @@ var NOVEDADES={
     'La química, el estilo y los roles afectan la fuerza del equipo. Los rivales de la IA también tienen estilo y química propios. Las partidas viejas siguen funcionando.'
   ],
   quita:[
+    'El botón "Simular temporada" de la barra de arriba (Web, PC, Mobile y PC Premium) queda oculto por defecto; se vuelve a mostrar desde Admin > Botón Simular temporada.',
+    '--- Versión 6.6 y anteriores ---',
     'Optimusprime (666) y Nehuen Alexander Linari (999) ya no se agregan solos al empezar una partida nueva ni a las partidas viejas: ahora los ponés vos desde Admin. Si ya los tenías en tu club se quedan.'
   ]
 };
@@ -7017,7 +7005,7 @@ function mgrRetSummary(){
   L.push('Plata ganada como DT: '+money(r.earn)+' (sueldos '+money(r.sal)+' + primas '+money(r.prem)+') · caja del club: '+money(r.cash));
   return L.join('\n');
 }
-function mgrRetBlocked(t){return mgrRetired()&&['admin','logros','creditos','online','carrera','partida'].indexOf(t)<0}
+function mgrRetBlocked(t){return mgrRetired()&&['admin','logros','creditos','online','carrera'].indexOf(t)<0}
 function mgrPlCard(tit,p,extra){
   if(!p)return '<div class="card"><div class="top"><span>'+tit+'</span><b>—</b><span></span></div><div class="body"><div><span>Todavía no hay datos</span><b>—</b></div></div></div>';
   return '<div class="card"><div class="top"><span>'+tit+'</span><b>'+esc(p.n)+'</b><span>'+esc(p.club||'')+'</span></div><div class="body"><div><span>Posición</span><b>'+esc(p.pos||'—')+'</b></div><div><span>General</span><b>'+p.o+'</b></div><div><span>Potencial</span><b>'+(p.p||p.o)+'</b></div><div><span>'+(extra?'Estado':'Temporada')+'</span><b>'+esc(extra?(p.st||'—'):(p.y||'—'))+'</b></div></div></div>';
@@ -7176,7 +7164,7 @@ var PCG=[
   ['Juego',[['inicio','Inicio'],['plantilla','Plantilla'],['mercado','Mercado'],['liga','Liga'],['calendario','Calendario'],['copas','Copas'],['mundiales','Selecciones']]],
   ['Club',[['club','Club'],['tactica','Táctica'],['retos','Retos'],['socios','Socios'],['presi','Presidencia'],['vitrina','Vitrina'],['cantera','Cantera'],['entreno','Entrenamiento'],['prensa','Prensa'],['apuestas','Apuestas']]],
   ['Datos',[['stats','Estadísticas'],['noticias','Noticias'],['historia','Historia']]],
-  ['Más',[['carrera','Carrera'],['online','Online'],['logros','Logros'],['partida','Mi partida'],['admin','Admin'],['creditos','Créditos']]]
+  ['Más',[['carrera','Carrera'],['online','Online'],['logros','Logros'],['admin','Admin'],['creditos','Créditos']]]
 ];
 var PCIC={
   club:'<path d="M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6z"/>',
@@ -7889,18 +7877,60 @@ function addSpecialToUser(k){
   W.news.unshift({y:W.year,w:W.week,k:'c',t:S.n+' ('+S.pos.toLowerCase()+', '+S.o+' de general) se suma a '+u.n+'.',m:1});
   return {ok:1,msg:S.n+' ('+S.o+') ya juega en '+u.n+'.'};
 }
+/* botón de Admin: lo saca de TU club. Dylan vuelve a su club de origen; los demás salen del juego (se pueden volver a poner). */
+function removeSpecialFromUser(k){
+  var S=SPECIALS[k];if(!S||!W)return {ok:0,msg:'No se pudo quitar el jugador.'};
+  var u=user(),p=spFind(W,S.n);
+  if(!p||u.sq.indexOf(p.i)<0)return {ok:0,msg:S.n+' no está en tu club.'};
+  var home=null;if(S.home)W.clubs.forEach(function(c){if(c.n===S.home)home=c});
+  var where;
+  if(home&&home.i!==u.i){spPlace(W,home,S);where='vuelve a '+home.n}
+  else{
+    var wasXI=Array.isArray(u.lineup)&&u.lineup.indexOf(p.i)>=0;
+    removeFromClub(p);delete W.pl[p.i];
+    if(wasXI){var best=null;u.sq.forEach(function(q){var r=W.pl[q];if(r&&u.lineup.indexOf(q)<0&&(!best||(r.pos===p.pos&&best.pos!==p.pos)||(r.pos===best.pos&&r.o>best.o)))best=r});if(best)u.lineup.push(best.i)}
+    where='sale del juego'
+  }
+  W.lc={};
+  W.news.unshift({y:W.year,w:W.week,k:'c',t:S.n+' deja '+u.n+' y '+where+'.',m:1});
+  return {ok:1,msg:S.n+' ya no está en '+u.n+' ('+where+').'};
+}
 function specialsPanel(){
-  var u=user(),h='<div class="panel" style="margin-top:.75rem"><h3>Jugadores especiales</h3><p class="note">Poné en tu club a los jugadores de 199, 666 y 999 de general. Solo Dylan Alejo viene solo (en Argentino de Merlo); los otros los sumás vos desde acá.</p>';
+  var u=user(),h='<div class="panel" style="margin-top:.75rem"><h3>Jugadores especiales</h3><p class="note">Poné en tu club (o sacá de él) a los jugadores de 199, 666 y 999 de general. Solo Dylan Alejo viene solo (en Argentino de Merlo): si lo quitás vuelve ahí. Optimusprime y Nehuen Alexander Linari se sacan del juego al quitarlos y los podés volver a poner cuando quieras.</p>';
   SPECIALS.forEach(function(S,k){
     var p=spFind(W,S.n),mine=!!p&&u.sq.indexOf(p.i)>=0,where=mine?'en tu club':(p&&p.c>=0&&W.clubs[p.c]?'en '+W.clubs[p.c].n:'sin club');
     h+='<div class="offer"><div class="who"><div><b>'+esc(S.n)+'</b><small>'+S.pos+' · '+S.a+' años · '+S.o+' de general · '+esc(where)+'</small></div></div>'+
-      (mine?'<button class="btn ghost" disabled>Ya está en tu club</button>':'<button class="btn" data-act="addspecial" data-i="'+k+'">Poner en mi club</button>')+'</div>';
+      (mine?'<button class="btn danger" data-act="rmspecial" data-i="'+k+'">Quitar de mi club</button>':'<button class="btn" data-act="addspecial" data-i="'+k+'">Poner en mi club</button>')+'</div>';
   });
   return h+'</div>';
 }
 /* formatos 7 y 8: antes sumaban a Nehuen y a Optimusprime solos; ahora no hacen nada (los números se mantienen para las partidas guardadas) */
 MIGS.push({to:7,fn:function(d){}});
 MIGS.push({to:8,fn:function(d){}});
+/* ===================== v7.4 · SIMULAR TEMPORADA =====================
+   - PC Ultra Premium y Mobile Mega Ultra Premium (ULTRA=1): "Terminar temporada" juega todas las fechas que faltan de una, SIN pausas
+     (no frena en semifinales ni finales, y la oferta de soborno se saltea).
+   - Resto de versiones (Web, PC, Mobile, PC Premium): el botón "Simular temporada" no aparece, salvo que se active en Admin (W.simOn).
+     Ahí funciona como siempre (se frena en semifinales, finales y sobornos). */
+function simUltra(){return typeof ULTRA!=='undefined'&&!!ULTRA}
+function simBtnOn(){return simUltra()||!!(W&&W.simOn)}
+function simBtnLabel(){return simUltra()?'Terminar temporada':'Simular temporada'}
+function simSeasonNoStop(){
+  if(!W)return;
+  if(W.wcl){advance(1);return}
+  if(W.pendB>=0){doBribe(0);if(UI.modal&&UI.modal.type==='bribe')UI.modal=null}
+  var y0=W.year,gg=0;BR_ASK=false;SIM_STOP=false;
+  while(W.year===y0&&gg++<80){playWeek();if(W.wcl)break}
+  BR_ASK=false;SIM_STOP=false;
+  if(W.year>y0)toast('Temporada '+y0+' terminada sin pausas.');
+  if(!wsave())toast('No se pudo guardar: el navegador no tiene espacio.');
+  render();
+}
+function simAdminPanel(){
+  var h='<div class="panel" style="margin-top:.75rem"><h3>Botón Simular temporada</h3>';
+  if(simUltra())return h+'<p class="note">En esta versión (Ultra / Mega Ultra) "Terminar temporada" está siempre disponible y juega todas las fechas de una, sin pausas.</p></div>';
+  return h+'<p class="note">Muestra u oculta el botón "Simular temporada" de la barra de arriba (y de la pestaña Premium en PC Premium). Cuando está activo se frena solo en semifinales, finales y sobornos.</p><div class="row"><button class="btn'+(W.simOn?'':' ghost')+'" data-act="togsim">Simular temporada: '+(W.simOn?'activado':'desactivado')+'</button></div></div>';
+}
 SAVE_VER=8;
 /* ===================== v6.6 · PC PREMIUM =====================
    Solo se activa con PLATFORM==='pcp' (Potrero_PC_Premium.html). Diseño: 40_premium.css (lo inyecta build.py).
@@ -7968,7 +7998,7 @@ function pqSlots(){var n=ULTRA?5:1,h='';for(var i=1;i<=n;i++){var m=localStorage
 function viewPrem(){
   if(!W)return '<h2>Premium</h2><div class="panel"><p class="note">Empezá una partida para usar las funciones Premium.</p></div>';
   var u=user(),h='<h2>'+(ULTRA?'Ultra Premium':'Premium')+'</h2>';
-  h+=pqP('Acciones rápidas','<div class="pqg"><button class="btn" data-act="pq_adv" data-n="5">Avanzar 5 fechas</button><button class="btn" data-act="pq_adv" data-n="10">Avanzar 10 fechas</button><button class="btn ghost" data-act="pq_adv" data-n="60">Simular hasta fin de temporada</button></div><p class="note">También están en la barra lateral. Se frena solo si hay una decisión importante.</p>');
+  h+=pqP('Acciones rápidas','<div class="pqg"><button class="btn" data-act="pq_adv" data-n="5">Avanzar 5 fechas</button><button class="btn" data-act="pq_adv" data-n="10">Avanzar 10 fechas</button>'+(ULTRA?'<button class="btn" data-act="pq_adv" data-n="60">Terminar temporada (sin pausas)</button>':(W.simOn?'<button class="btn ghost" data-act="pq_adv" data-n="60">Simular hasta fin de temporada</button>':''))+'</div><p class="note">'+(ULTRA?'Terminar temporada juega todas las fechas que faltan de una, sin frenar en semifinales, finales ni sobornos. También está en la barra lateral.':'También están en la barra lateral.'+(W.simOn?' Simular hasta fin de temporada se frena solo si hay una decisión importante.':' El botón de simular temporada se activa desde Admin.'))+'</p>');
   h+=pqP('Tema de color','<div class="pqg">'+Object.keys(PQTH).map(function(k){return '<button class="btn ghost" data-act="pq_th" data-k="'+k+'"><span class="pqdot" style="background:'+PQTH[k][0]+'"></span>'+k+'</button>'}).join('')+'</div>');
   h+=pqP('Copias de seguridad','<p class="note">Guarda tu partida entera para volver atrás si algo sale mal.</p>'+pqSlots());
   var sc=Object.keys(W.pl).map(function(k){return W.pl[k]}).filter(function(p){return p.a<=21&&p.c>=0&&p.c!==W.user&&!p.fix}).sort(function(a,b){return (b.p||0)-(a.p||0)||b.o-a.o}).slice(0,12);
@@ -7997,7 +8027,7 @@ function viewUltra(){
   return h;
 }
 function pqAct(a,d){
-  if(a==='pq_adv'){advance(+d.n);return}
+  if(a==='pq_adv'){if(+d.n>=60&&simUltra())simSeasonNoStop();else advance(+d.n);return}
   if(a==='pq_th'){pqTheme(d.k);toast('Tema '+d.k);return}
   if(a==='pq_snap'){if(W)wsave();try{localStorage.setItem(KEY+'_s'+d.i,localStorage.getItem(KEY)||'');localStorage.setItem(KEY+'_m'+d.i,(W?'Temp. '+W.year+' · fecha '+W.week+' · ':'')+new Date().toLocaleString('es-AR'));toast('Copia '+d.i+' guardada')}catch(e){toast('No hay espacio para la copia.')}render();return}
   if(a==='pq_load'){var v=localStorage.getItem(KEY+'_s'+d.i);if(v&&confirm('Se reemplaza tu partida actual por la copia '+d.i+'. ¿Seguro?')){localStorage.setItem(KEY,v);location.reload()}return}
@@ -8011,7 +8041,7 @@ if(PLATFORM==='pcp'){
   PCIC.prem='<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>';PCIC.ultra='<path d="M13 2L4 14h6l-1 8 9-12h-6z"/>';
   PCG.push(['Premium',[['prem',ULTRA?'Ultra Premium':'Premium']].concat(ULTRA?[['ultra','Ultra Lab']]:[])]);
   var _pqSide=pcSide;
-  pcSide=function(){_pqSide();var el=document.getElementById('side');if(el&&W)el.insertAdjacentHTML('beforeend','<div class="sd-act"><button class="btn ghost" data-act="pq_adv" data-n="5">Avanzar 5 fechas</button><button class="btn ghost" data-act="pq_adv" data-n="60">Hasta fin de temporada</button></div>')};
+  pcSide=function(){_pqSide();var el=document.getElementById('side');if(el&&W)el.insertAdjacentHTML('beforeend','<div class="sd-act"><button class="btn ghost" data-act="pq_adv" data-n="5">Avanzar 5 fechas</button>'+(ULTRA?'<button class="btn ghost" data-act="pq_adv" data-n="60">Terminar temporada</button>':(W.simOn?'<button class="btn ghost" data-act="pq_adv" data-n="60">Hasta fin de temporada</button>':''))+'</div>')};
   document.addEventListener('keydown',function(e){var tg=e.target&&e.target.tagName;if(ULTRA&&(e.key==='f'||e.key==='F')&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&tg!=='INPUT'&&tg!=='SELECT'&&tg!=='TEXTAREA'&&!document.getElementById('pq')&&!(UI.modal&&UI.modal.type==='watch')){document.documentElement.classList.toggle('focus')}});
 }
 /* ===================== v6.8 · ULTRA+ (solo Potrero_PC_Ultra_Premium.html) =====================
@@ -8041,7 +8071,7 @@ if((PLATFORM==='pcp'||MEGA)&&ULTRA){
   var _ps=pqSlots;
   pqSlots=function(){var m=localStorage.getItem(KEY+'_ma');return _ps()+(m?'<div class="offer"><div class="who"><div><b>Copia automática</b><small>'+esc(m)+'</small></div></div><button class="btn" data-act="pq_load" data-i="a">Cargar</button></div>':'')};
   var _pi=pqItems;
-  pqItems=function(){var o=_pi();if(!W)return o;[['act:adv5','Avanzar 5 fechas'],['act:advS','Simular hasta fin de temporada'],['act:focus','Modo foco'],['act:snap','Guardar copia 1'],['act:exp','Exportar partida']].concat(Object.keys(PQTH).map(function(k){return ['act:th:'+k,'Tema '+k]})).forEach(function(a){o.push({k:a[0],n:a[1],g:'Acción'})});return o};
+  pqItems=function(){var o=_pi();if(!W)return o;[['act:adv5','Avanzar 5 fechas'],['act:advS','Terminar temporada (sin pausas)'],['act:focus','Modo foco'],['act:snap','Guardar copia 1'],['act:exp','Exportar partida']].concat(Object.keys(PQTH).map(function(k){return ['act:th:'+k,'Tema '+k]})).forEach(function(a){o.push({k:a[0],n:a[1],g:'Acción'})});return o};
   var _pg=pqGo;
   pqGo=function(k){if(k.indexOf('act:')!==0)return _pg(k);pqClose();var p=k.split(':'),m={adv5:['pq_adv',{n:5}],advS:['pq_adv',{n:60}],focus:['pq_focus',{}],snap:['pq_snap',{i:1}],exp:['pq_exp',{}],th:['pq_th',{k:p[2]}]}[p[1]];if(m)pqAct(m[0],m[1])};
   var PQMAP=['inicio','plantilla','mercado','liga','calendario','copas','club','tactica','prem'];
@@ -8128,7 +8158,7 @@ if(typeof MEGA!=='undefined'&&MEGA&&PLATFORM==='mobile')(function(){
   try{pqTheme(localStorage.getItem('pq_theme')||'esmeralda')}catch(e){}
   var _vp=viewPrem;viewPrem=function(){return _vp().replace('Ultra Premium','Mega Ultra Premium')};
   var fab=document.createElement('div');fab.id='mfab';
-  fab.innerHTML='<div class="mf-l"><button class="mf-i" data-act="pq_adv" data-n="1">+1 fecha</button><button class="mf-i" data-act="pq_adv" data-n="5">+5 fechas</button><button class="mf-i" data-act="pq_adv" data-n="60">Fin de temporada</button><button class="mf-i" id="mf_s">Buscar sección</button><button class="mf-i" data-tab="ultra">Ultra Lab</button><button class="mf-i" data-tab="opts">Opciones</button></div><button class="mf-b" id="mf_t" aria-label="Acciones rápidas"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg></button>';
+  fab.innerHTML='<div class="mf-l"><button class="mf-i" data-act="pq_adv" data-n="1">+1 fecha</button><button class="mf-i" data-act="pq_adv" data-n="5">+5 fechas</button><button class="mf-i" data-act="pq_adv" data-n="60">Terminar temporada</button><button class="mf-i" id="mf_s">Buscar sección</button><button class="mf-i" data-tab="ultra">Ultra Lab</button><button class="mf-i" data-tab="opts">Opciones</button></div><button class="mf-b" id="mf_t" aria-label="Acciones rápidas"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg></button>';
   document.body.appendChild(fab);
   document.getElementById('mf_t').onclick=function(){fab.classList.toggle('open')};
   document.getElementById('mf_s').onclick=function(){fab.classList.remove('open');pqOpen()};
@@ -8150,41 +8180,6 @@ if(typeof MEGA!=='undefined'&&MEGA&&PLATFORM==='mobile')(function(){
     var i=TB.indexOf(UI.tab),n=i+(dx<0?1:-1);if(i<0||n<0||n>=TB.length)return;
     if(UO.hap&&navigator.vibrate)navigator.vibrate(12);pqGo(TB[n]);
   },{passive:true});
-})();
-/* ===================== v7.4 · BOTÓN "OPTIMIZAR" (Mobile y Mobile Mega Ultra Premium) =====================
-   Un toque y el juego pasa a modo rendimiento: sin desenfoques de vidrio, sin animaciones, sin partículas, sin sombras pesadas ni fondos
-   animados. Se guarda y se vuelve a aplicar solo al abrir. Otro toque vuelve al diseño completo. */
-if(PLATFORM==='mobile')(function(){
-  var KEY='pq_optim',on=false,hadLite=false;
-  try{on=localStorage.getItem(KEY)==='1'}catch(e){}
-  var de=document.documentElement,btn=document.createElement('button');
-  btn.id='optbtn';btn.type='button';
-  function paint(){
-    btn.textContent=on?'⚡ Optimizado':'⚡ Optimizar';btn.setAttribute('aria-pressed',on?'true':'false');
-    btn.title=on?'Modo rendimiento activado. Tocá para volver al diseño completo.':'Más FPS y más fluidez: apaga efectos pesados.';
-    var f=document.getElementById('mf_o');if(f)f.textContent=on?'⚡ Optimizado (activo)':'⚡ Optimizar';
-  }
-  function apply(){
-    if(on){hadLite=de.classList.contains('lite');de.classList.add('opt','lite')}
-    else{de.classList.remove('opt');if(!hadLite)de.classList.remove('lite')}
-    /* partículas en curso y confeti: se limpian al activar */
-    if(on){var c=document.querySelectorAll('canvas.ufx,#ufx,.confetti,.sparks,.fws');c.forEach(function(e){if(e.tagName==='CANVAS'){try{e.getContext('2d').clearRect(0,0,e.width,e.height)}catch(x){}}})}
-    paint();
-  }
-  function toggle(){
-    on=!on;try{localStorage.setItem(KEY,on?'1':'0')}catch(e){}
-    apply();
-    if(typeof toast==='function')toast(on?'Optimizado: sin desenfoques, animaciones ni partículas. Más FPS.':'Diseño completo restaurado.');
-  }
-  btn.onclick=toggle;
-  var top=document.querySelector('header.top');
-  if(top)top.appendChild(btn);else document.body.appendChild(btn);
-  /* en la Mega, también en el botón flotante */
-  var fl=document.querySelector('#mfab .mf-l');
-  if(fl){var b2=document.createElement('button');b2.className='mf-i';b2.id='mf_o';b2.onclick=function(){toggle()};fl.insertBefore(b2,fl.firstChild)}
-  apply();
-  /* ahorra batería y CPU cuando la app queda en segundo plano */
-  document.addEventListener('visibilitychange',function(){de.classList.toggle('bgpause',document.hidden)});
 })();
 
 /* ===================== INTERFAZ ===================== */
@@ -8545,21 +8540,7 @@ function fld(label,path,scale,type){
 function get(path){return path.split('.').reduce(function(o,k){return o?o[k]:undefined},S)}
 function setPath(path,val){var ks=path.split('.'),o=S;for(var i=0;i<ks.length-1;i++)o=o[ks[i]];o[ks[ks.length-1]]=val}
 function wf(label,key,val,scale){return '<label>'+label+'<input id="w_'+key.replace(/:/g,'_')+'" data-wp="'+key+'"'+(scale?' data-scale="'+scale+'"':'')+' type="number" step="'+(scale?'0.1':'1')+'" value="'+(scale?val/scale:val)+'"></label>'}
-var ADMIN_PW='87234565';
-function adminOk(){try{return sessionStorage.getItem('pq_admin')==='1'}catch(e){return !!UI.adminOk}}
-function adminGate(){return '<h2>Panel admin</h2><div class="panel" style="max-width:420px"><h3>Acceso restringido</h3><p class="note">Ingresá la contraseña de administrador para ver y editar el mundo.</p><div class="form"><label>Contraseña<input id="adm_pw" type="password" inputmode="numeric" autocomplete="off" placeholder="Contraseña"></label></div><p class="bad" id="adm_err" style="min-height:1.4em;margin:.4rem 0"></p><div class="row"><button class="btn" data-act="adminlogin">Entrar</button></div></div>'}
-function viewPartida(){
-  if(!W)return '<h2>Mi partida</h2><div class="panel"><p class="note">Empezá una partida para ver esta sección.</p></div>';
-  var h='<h2>Mi partida</h2><p class="note">Todo lo que tiene que ver con tu carrera y tu partida guardada. No necesita contraseña.</p>';
-  h+=leaveClubPanel();
-  h+='<div class="panel" style="margin-top:.75rem"><h3>Copia de seguridad y ajustes</h3><div class="row"><button class="btn ghost" data-act="exportw">Descargar partida</button><label class="btn ghost" style="cursor:pointer;text-transform:none;letter-spacing:0;font-size:15px;font-weight:700">Importar partida<input type="file" id="imp_file" accept=".json,application/json" hidden></label><button class="btn ghost" data-act="togsnd">Sonido del partido: '+(SND.on?'sí':'no')+'</button></div><p class="note">La partida se guarda sola en este dispositivo. Descargá una copia para pasarla a otro dispositivo o para tener respaldo.</p></div>';
-  h+=bakHtml(true);
-  h+='<div class="row" style="margin:.75rem 0"><button class="btn danger" data-act="resetworld">Borrar el mundo y elegir otro club</button></div>';
-  return h;
-}
-document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target&&e.target.id==='adm_pw'){e.preventDefault();var b=document.querySelector('[data-act=adminlogin]');if(b)b.click()}});
 function viewAdmin(){
-  if(!adminOk())return adminGate();
   var p=S.player,h='<h2>Panel admin</h2><p class="note">Los cambios se guardan en este navegador al salir del campo. Dinero en millones de €.</p><div class="row" style="margin-bottom:.6rem"><button class="btn ghost" data-act="whatsnew">Ver novedades de la versión '+GAME_VERSION+'</button></div>';
   if(W){
     var u=user();
@@ -8568,9 +8549,14 @@ function viewAdmin(){
       '<div class="panel"><h3>Reglas de ascensos</h3><div class="form"><label>Ascensos y descensos directos<select id="w_direct" data-wcfg="direct">'+[1,2,3,4].map(function(n){return '<option'+(W.cfg.direct===n?' selected':'')+'>'+n+'</option>'}).join('')+'</select></label>'+
       '<label>Playoffs y promoción<select id="w_playoff" data-wcfg="playoff"><option value="1"'+(W.cfg.playoff?' selected':'')+'>Activados</option><option value="0"'+(W.cfg.playoff?'':' selected')+'>Desactivados</option></select></label></div>'+
       '<p class="note">Divisiones actuales: '+W.D+'. Los cambios valen desde el cierre de esta temporada.</p><div class="row"><button class="btn ghost" data-act="adddiv">Agregar una división</button></div></div></div>';
+    h+=leaveClubPanel();
     h+=specialsPanel();
+    h+=simAdminPanel();
     h+='<div class="panel" style="margin-top:.75rem"><h3>Jugadores de mi plantel</h3><div class="tablewrap"><table><thead><tr><th>Jugador</th><th>Grl</th><th>Pot</th><th>Edad</th><th>Sueldo (M)</th></tr></thead><tbody>'+
       u.sq.map(function(id){return W.pl[id]}).sort(byO).map(function(q){return '<tr><td>'+esc(q.n)+'</td><td><input class="mini" data-wp="pl:'+q.i+':o" type="number" value="'+q.o+'"></td><td><input class="mini" data-wp="pl:'+q.i+':p" type="number" value="'+q.p+'"></td><td><input class="mini" data-wp="pl:'+q.i+':a" type="number" value="'+q.a+'"></td><td><input class="mini" data-wp="pl:'+q.i+':w" data-scale="1000000" type="number" step="0.1" value="'+(q.w/1e6)+'"></td></tr>'}).join('')+'</tbody></table></div></div>';
+    h+='<div class="panel" style="margin-top:.75rem"><h3>Copia de seguridad y ajustes</h3><div class="row"><button class="btn ghost" data-act="exportw">Descargar partida</button><label class="btn ghost" style="cursor:pointer;text-transform:none;letter-spacing:0;font-size:15px;font-weight:700">Importar partida<input type="file" id="imp_file" accept=".json,application/json" hidden></label><button class="btn ghost" data-act="togsnd">Sonido del partido: '+(SND.on?'sí':'no')+'</button></div><p class="note">La partida se guarda sola en este dispositivo. Descargá una copia para pasarla a otro dispositivo o para tener respaldo.</p></div>';
+    h+=bakHtml(true);
+    h+='<div class="row" style="margin:.75rem 0"><button class="btn danger" data-act="resetworld">Borrar el mundo y elegir otro club</button></div>';
   }
   h+=wcAdminHtml();
   h+='<h3>Modo carrera</h3><div class="panel"><h3>Mi jugador</h3>';
@@ -8651,17 +8637,17 @@ function modalHtml(){
 var IC={logros:'<path d="M8 4h8v5a4 4 0 0 1-8 0zM6 5H3v2a3 3 0 0 0 3 3M18 5h3v2a3 3 0 0 1-3 3M12 13v4M8 20h8"/>',inicio:'<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/>',plantilla:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-4.5 11.2-4.5 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14c3-.2 5 1.5 5.2 4"/>',mercado:'<path d="M4 8h14l-3.5-3.5M20 16H6l3.5 3.5"/>',liga:'<path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/>',mas:'<circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/>',
  club:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',cantera:'<path d="M12 21V11"/><path d="M12 11c0-4 3-6 7-6 0 4-3 6-7 6z"/><path d="M12 14c0-3-2-5-6-5 0 3 2 5 6 5z"/>',calendario:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/>',copas:'<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4v2a4 4 0 0 0 4 4M16 6h4v2a4 4 0 0 1-4 4M12 13v4M8 20h8"/>',stats:'<path d="M3 17l5-6 4 3 6-8"/><path d="M3 21h18"/>',noticias:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/>',historia:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',carrera:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 15-5 16 0"/>',admin:'<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>'};
 IC.entreno='<path d="M3 12h3M18 12h3M6 8v8M18 8v8M6 12h12"/>';IC.prensa='<path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M8 9h5M8 13h5"/>';IC.apuestas='<circle cx="12" cy="12" r="8"/><path d="M12 7v10M9.5 9.5c0-1 1-1.5 2.5-1.5s2.5.6 2.5 1.7c0 2.3-5 1.2-5 3.6 0 1.1 1.1 1.7 2.5 1.7s2.5-.5 2.5-1.5"/>';
-IC.partida='<path d="M12 4v10M8 10l4 4 4-4M5 19h14"/>';IC.presi='<path d="M3 20h18M5 20V9l7-5 7 5v11M9 20v-6h6v6"/>';
+IC.presi='<path d="M3 20h18M5 20V9l7-5 7 5v11M9 20v-6h6v6"/>';
 IC.vitrina='<path d="M4 3h16v18H4zM4 9h16M4 15h16M8 6h.01M12 6h.01M8 12h.01M12 12h.01M16 12h.01M8 18h.01"/>';
 IC.creditos='<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>';
 IC.online='<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.2 3.4 3.2 14.6 0 18M12 3c-3.2 3.4-3.2 14.6 0 18"/>';
-var MORE=[['club','Club'],['tactica','Táctica'],['retos','Retos'],['socios','Socios'],['presi','Presidencia'],['vitrina','Vitrina'],['cantera','Cantera'],['calendario','Calendario'],['copas','Copas'],['mundiales','Selecciones'],['stats','Estadísticas'],['noticias','Noticias'],['entreno','Entrenamiento'],['prensa','Prensa'],['apuestas','Apuestas'],['historia','Historia'],['carrera','Carrera'],['online','Online'],['logros','Logros'],['partida','Mi partida'],['creditos','Créditos'],['admin','Admin'],['prem','Mega Ultra Premium'],['ultra','Ultra Lab'],['opts','Opciones']];
+var MORE=[['club','Club'],['tactica','Táctica'],['retos','Retos'],['socios','Socios'],['presi','Presidencia'],['vitrina','Vitrina'],['cantera','Cantera'],['calendario','Calendario'],['copas','Copas'],['mundiales','Selecciones'],['stats','Estadísticas'],['noticias','Noticias'],['entreno','Entrenamiento'],['prensa','Prensa'],['apuestas','Apuestas'],['historia','Historia'],['carrera','Carrera'],['online','Online'],['logros','Logros'],['creditos','Créditos'],['admin','Admin'],['prem','Mega Ultra Premium'],['ultra','Ultra Lab'],['opts','Opciones']];
 function ico(k){return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">'+IC[k]+'</svg>'}
 function moverPill(){var n=document.getElementById('nav'),a=n.querySelector('[aria-current=true]'),p=n.querySelector('.pill');if(!a){p.style.width='0';return}p.style.width=a.offsetWidth+'px';p.style.transform='translateX('+a.offsetLeft+'px)'}
 window.addEventListener('resize',moverPill);
 function render(){
   if(W)dqMig();
-  var allTabs=W?['inicio','partida','club','tactica','retos','socios','presi','vitrina','cantera','plantilla','mercado','liga','calendario','copas','mundiales','stats','noticias','entreno','prensa','apuestas','historia','carrera','online','admin','logros','creditos','prem','ultra','opts']:['inicio','carrera','online','admin','logros','creditos'];
+  var allTabs=W?['inicio','club','tactica','retos','socios','presi','vitrina','cantera','plantilla','mercado','liga','calendario','copas','mundiales','stats','noticias','entreno','prensa','apuestas','historia','carrera','online','admin','logros','creditos','prem','ultra','opts']:['inicio','carrera','online','admin','logros','creditos'];
   if(allTabs.indexOf(UI.tab)<0)UI.tab='inicio';
   var items=W?[['inicio','Inicio'],['plantilla','Plantilla'],['mercado','Mercado'],['liga','Liga'],['mas','Más']]:[['inicio','Inicio'],['carrera','Carrera'],['online','Online'],['logros','Logros'],['admin','Admin']];
   var activeNav=W?(['inicio','plantilla','mercado','liga'].indexOf(UI.tab)>=0?UI.tab:'mas'):UI.tab;
@@ -8672,13 +8658,13 @@ function render(){
   if(W){
     var u=user();
     bar='<div class="bar'+(UI.tab!=='inicio'?' compact':'')+'"><div class="who">'+crest(u.n,30)+'<div><b>'+esc(u.n)+'</b><div class="note">Temporada '+W.year+' · fecha '+W.week+' de '+lastWeek()+' · mercado '+(windowOpen()?'abierto':'cerrado')+'</div></div></div>'+
-      '<div class="row">'+(W.wcl?'<button class="btn" data-act="gowc">🏆 Jugar el Mundial</button>':'<button class="btn" data-act="adv" data-n="1">Avanzar fecha</button><button class="btn ghost" data-act="adv" data-n="5">+5 fechas</button><button class="btn ghost x2" data-act="advseason">Simular temporada</button>')+'<button class="btn ghost x2" data-act="togwatch">Ver partidos: '+(UI.watch===false?'no':'sí')+'</button></div><div class="prog"><i style="width:'+Math.round(W.week/lastWeek()*100)+'%"></i></div></div>';
+      '<div class="row">'+(W.wcl?'<button class="btn" data-act="gowc">🏆 Jugar el Mundial</button>':'<button class="btn" data-act="adv" data-n="1">Avanzar fecha</button><button class="btn ghost" data-act="adv" data-n="5">+5 fechas</button>'+(simBtnOn()?'<button class="btn ghost x2" data-act="advseason">'+simBtnLabel()+'</button>':''))+'<button class="btn ghost x2" data-act="togwatch">Ver partidos: '+(UI.watch===false?'no':'sí')+'</button></div><div class="prog"><i style="width:'+Math.round(W.week/lastWeek()*100)+'%"></i></div></div>';
   }
   if(W&&mgrRetired())bar='';
   if(W&&W.pendB>=0&&!UI.modal&&!mgrRetired())UI.modal={type:'bribe',mi:W.pendB};
   var v;checkLogros();
   try{
-    v=W&&mgrRetBlocked(UI.tab)?viewRetiro():dqBlockedTab(UI.tab)?viewDq():UI.tab==='tactica'?viewTactica():UI.tab==='retos'?viewRetos():UI.tab==='socios'?viewSocios():UI.tab==='online'?viewOnline():UI.tab==='logros'?viewLogros():UI.tab==='creditos'?viewCreditos():UI.tab==='inicio'?viewInicio():UI.tab==='club'?viewClub():UI.tab==='presi'?viewPresi():UI.tab==='vitrina'?viewVitrina():UI.tab==='cantera'?viewCantera():UI.tab==='plantilla'?viewPlantilla():UI.tab==='mercado'?viewMercado():UI.tab==='liga'?viewLiga():UI.tab==='calendario'?viewCalendario():UI.tab==='mundiales'?viewMundiales():UI.tab==='copas'?viewCopas():UI.tab==='stats'?viewStats():UI.tab==='noticias'?viewNoticias():UI.tab==='entreno'?viewEntreno():UI.tab==='prensa'?viewPrensa():UI.tab==='apuestas'?viewApuestas():UI.tab==='prem'?viewPrem():UI.tab==='ultra'?viewUltra():UI.tab==='opts'?viewOpts():UI.tab==='historia'?viewHistoria():UI.tab==='partida'?viewPartida():UI.tab==='admin'?viewAdmin():viewCarrera();
+    v=W&&mgrRetBlocked(UI.tab)?viewRetiro():dqBlockedTab(UI.tab)?viewDq():UI.tab==='tactica'?viewTactica():UI.tab==='retos'?viewRetos():UI.tab==='socios'?viewSocios():UI.tab==='online'?viewOnline():UI.tab==='logros'?viewLogros():UI.tab==='creditos'?viewCreditos():UI.tab==='inicio'?viewInicio():UI.tab==='club'?viewClub():UI.tab==='presi'?viewPresi():UI.tab==='vitrina'?viewVitrina():UI.tab==='cantera'?viewCantera():UI.tab==='plantilla'?viewPlantilla():UI.tab==='mercado'?viewMercado():UI.tab==='liga'?viewLiga():UI.tab==='calendario'?viewCalendario():UI.tab==='mundiales'?viewMundiales():UI.tab==='copas'?viewCopas():UI.tab==='stats'?viewStats():UI.tab==='noticias'?viewNoticias():UI.tab==='entreno'?viewEntreno():UI.tab==='prensa'?viewPrensa():UI.tab==='apuestas'?viewApuestas():UI.tab==='prem'?viewPrem():UI.tab==='ultra'?viewUltra():UI.tab==='opts'?viewOpts():UI.tab==='historia'?viewHistoria():UI.tab==='admin'?viewAdmin():viewCarrera();
   }catch(e){v='<div class="panel"><b>Error al mostrar esta pantalla.</b><p class="note">'+esc(e.message)+'</p></div>'}
   UI.lastTab=UI.tab;document.getElementById('app').innerHTML=(UI.tab==='carrera'||UI.tab==='online'||UI.tab==='admin'&&!W?'':bar)+v+modalHtml()+wcOverlay()+(UI.tab==='carrera'&&S.player&&S.player.celeb?celebHtml(S.player):UI.tab==='carrera'&&S.player&&S.player.invite&&!S.player.invSeen&&S.player.phase==='review'?inviteHtml(S.player):'');
   requestAnimationFrame(countUp);save();
@@ -8781,7 +8767,7 @@ document.addEventListener('click',function(e){
   else if(a==='spncancel'){afterAct(spnCancel(d.s));return}
   else if(a==='spnreneg'){afterAct(spnReneg(d.s));return}
   else if(a==='all99'){afterAct(userAll99());return}
-  else if(a.indexOf('pq_')===0){pqAct(a,d);return}else if(a==='addspecial'){afterAct(addSpecialToUser(+d.i));return}
+  else if(a.indexOf('pq_')===0){pqAct(a,d);return}else if(a==='addspecial'){afterAct(addSpecialToUser(+d.i));return}else if(a==='rmspecial'){afterAct(removeSpecialFromUser(+d.i));return}else if(a==='togsim'){W.simOn=!W.simOn;afterAct({msg:'Simular temporada '+(W.simOn?'activado':'desactivado')});return}
   else if(a==='all99c'){if(!S.player){toast('Todavía no creaste tu jugador.');return}toast(careerAll99(S.player).msg)}
   else if(a==='leaveclub'){var lvc=document.getElementById('lv_club');afterAct(userMoveClub(lvc?lvc.value:''));return}
   else if(a==='mgrretire'){if(!confirm('¿Seguro que querés retirarte como '+(isPres()?'presidente':'DT')+'? Después podés volver a dirigir desde la pantalla de retiro.'))return;afterAct(mgrRetire());return}
@@ -8791,8 +8777,6 @@ document.addEventListener('click',function(e){
   else if(a==='mgraddwc'){var w1=document.getElementById('mw_n'),w2=document.getElementById('mw_y');afterAct(mgrAddWc(w1?w1.value:'',w2?w2.value:''));return}
   else if(a==='mgrdelwc'){afterAct(mgrDelWc(+d.y,d.n));return}
   else if(a==='mgrcopy'){var mtxt=mgrRetSummary();try{navigator.clipboard.writeText(mtxt).then(function(){toast('Resumen copiado')},function(){toast(mtxt)})}catch(x){toast(mtxt)}return}
-  else if(a==='adminlogin'){var pw=document.getElementById('adm_pw');if(pw&&pw.value===ADMIN_PW){try{sessionStorage.setItem('pq_admin','1')}catch(x){}UI.adminOk=true;render()}else{var er=document.getElementById('adm_err');if(er)er.textContent='Contraseña incorrecta';if(pw){pw.value='';pw.focus()}}return}
-  else if(a==='adminlogout'){try{sessionStorage.removeItem('pq_admin')}catch(x){}UI.adminOk=false;render();return}
   else if(a==='resetworld'){
     if(!confirm('¿Borrar el mundo actual? Antes se guarda una copia que podés restaurar desde el menú principal.'))return;
     var rtxt=wstGet();
@@ -8822,7 +8806,7 @@ document.addEventListener('click',function(e){
   else if(a==='ntset'){var ns=document.getElementById('nt_sel');afterAct(ntSet(ns?ns.value:''));return}
   else if(a==='ntup'||a==='ntdown'||a==='ntbest'||a==='nttac'||a==='ntfm'){afterAct(ntAct(a,id,d.v));return}
   else if(a==='selset'){var sl=document.getElementById('sel_new');var rs=careerSetSel(sl?sl.value:'');toast(rs.msg)}
-  else if(a==='advseason'){if(W.wcl){advance(1);return}var y0=W.year,gg=0;BR_ASK=true;SIM_STOP=true;while(W.year===y0&&gg++<60){playWeek();if(W.wp)break}BR_ASK=false;SIM_STOP=false;if(W.wp&&W.pendB>=0)UI.modal={type:'bribe',mi:W.pendB};else if(W.wp)toast(bigStopMsg());wsave();render();return}
+  else if(a==='advseason'){if(simUltra()){simSeasonNoStop();return}if(!simBtnOn())return;if(W.wcl){advance(1);return}var y0=W.year,gg=0;BR_ASK=true;SIM_STOP=true;while(W.year===y0&&gg++<60){playWeek();if(W.wp)break}BR_ASK=false;SIM_STOP=false;if(W.wp&&W.pendB>=0)UI.modal={type:'bribe',mi:W.pendB};else if(W.wp)toast(bigStopMsg());wsave();render();return}
   else if(a==='sumclose'){W.sum.seen=true;wsave()}
   else if(a==='galanext'){if(Date.now()-UI.ovT<galaWait())return;W.sum.gi=(W.sum.gi|0)+1;UI.ovOn=false;wsave()}
   else if(a==='galaone'){W.sum.gi=(W.sum.gi|0)+1;UI.ovOn=false;wsave()}
@@ -8903,5 +8887,6 @@ window.__P={addSpecialToUser:addSpecialToUser,spFind:spFind,SPECIALS:SPECIALS,st
   wsave:wsave,wload:wload,wstGet:wstGet,SAVE_VER:SAVE_VER,wstSet:wstSet,zpack:zpack,zunpack:zunpack,wparse:wparse,wvalidate:wvalidate,wmigrate:wmigrate,wApplyText:wApplyText,importWorld:importWorld,
   bakPut:bakPut,bakGet:bakGet,bakRefresh:bakRefresh,bakRotate:bakRotate,bakAuto:bakAuto,WKEY:WKEY,render:render,user:user};
 Object.assign(window.__P,{watchFromLM:watchFromLM,startWatch:startWatch,UI:UI,viewAdmin:viewAdmin,wageLimit:wageLimit,wcapPct:wcapPct,v6WageAct:v6WageAct,wageCapPanel:wageCapPanel,userBuy:userBuy,userSignFree:userSignFree,userRenewAll:userRenewAll,uclRaceHtml:uclRaceHtml,uclRaceLines:uclRaceLines,crest:crest,CRESTS:CRESTS,viewLib:viewLib,RETOS:RETOS,chCheck:chCheck,chS:chS,chPoints:chPoints,viewRetos:viewRetos,viewSocios:viewSocios,socUser:socUser,sociosN:sociosN,v6SocAct:v6SocAct,LOGROS:LOGROS,txUser:txUser,chemParts:chemParts,roleOf:roleOf,roleKey:roleKey,v6Act:v6Act,v6CycleRole:v6CycleRole,v6SetSty:v6SetSty,viewTactica:viewTactica,STY6:STY6,CUPS:CUPS,cupName:cupName,supName:supName,cupDef:cupDef,fxHtml:fxHtml,fxTap:fxTap,faceSvg:faceSvg,fmCoords:fmCoords,advance:advance,userSetFm:userSetFm,bestXI:bestXI,needOf:needOf,FMS:FMS,FMK:FMK,userFm:userFm,ntAct:ntAct,ntSet:ntSet,viewPlantilla:viewPlantilla,viewMiSel:viewMiSel,pickXI:pickXI,userToggleStarter:userToggleStarter,lu:lu});
+Object.assign(window.__P,{removeSpecialFromUser:removeSpecialFromUser,simSeasonNoStop:simSeasonNoStop,simBtnOn:simBtnOn,simUltra:simUltra,advance:advance});
 })();
 </script>
