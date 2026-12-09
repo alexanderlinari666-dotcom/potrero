@@ -637,6 +637,27 @@ textarea{width:100%;box-sizing:border-box;border-radius:14px;border:1px solid va
 .mega .btn{max-width:100%;text-align:center}
 .mega .panel,.mega .stat{min-width:0}
 
+/* ---- v7.4 botón Optimizar y modo rendimiento ---- */
+#optbtn{min-height:40px;padding:.45rem .9rem;border-radius:999px;border:1px solid #ffffff3d;background:#ffffff14;color:var(--fg);font-size:13px;font-weight:800;letter-spacing:.3px;white-space:nowrap;touch-action:manipulation}
+#optbtn[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.bgpause *,.bgpause *::before,.bgpause *::after{animation-play-state:paused!important}
+.opt *,.opt *::before,.opt *::after{
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  animation-duration:.001ms!important;animation-delay:0s!important;animation-iteration-count:1!important;
+  transition-duration:0s!important;transition-delay:0s!important;scroll-behavior:auto!important;
+  text-shadow:none!important;filter:none!important}
+.opt body::after,.opt body::before{display:none!important}
+.opt body{background:#08080a}
+.opt .panel,.opt .stat,.opt .btn,.opt .modal,.opt .toast,.opt .tp,.opt .bm,.opt .lgc,.opt .ycard,.opt #mfab .mf-b,.opt #mfab .mf-i,.opt #optbtn{box-shadow:none!important}
+.opt .nav{background:#17171c!important;box-shadow:0 -1px 0 #ffffff1f!important}
+.opt .panel,.opt .stat{background:#15151a}
+.opt .modal-bg{background:#000000d9!important}
+.opt .pq-bg{background:#03050af2!important}
+.opt #mfab .mf-i{background:#1d1938!important}
+.opt .confetti,.opt .rays,.opt .sparks,.opt .fws,.opt .beam,.opt .siren,.opt .flash,.opt #ufx,.opt canvas.ufx{display:none!important}
+.opt .panel,.opt .stat{transform:none!important}
+.opt .lgc,.opt .tp,.opt .bm{content-visibility:auto;contain-intrinsic-size:auto 56px}
+
 </style>
 
 <div class="wrap">
@@ -8129,6 +8150,41 @@ if(typeof MEGA!=='undefined'&&MEGA&&PLATFORM==='mobile')(function(){
     var i=TB.indexOf(UI.tab),n=i+(dx<0?1:-1);if(i<0||n<0||n>=TB.length)return;
     if(UO.hap&&navigator.vibrate)navigator.vibrate(12);pqGo(TB[n]);
   },{passive:true});
+})();
+/* ===================== v7.4 · BOTÓN "OPTIMIZAR" (Mobile y Mobile Mega Ultra Premium) =====================
+   Un toque y el juego pasa a modo rendimiento: sin desenfoques de vidrio, sin animaciones, sin partículas, sin sombras pesadas ni fondos
+   animados. Se guarda y se vuelve a aplicar solo al abrir. Otro toque vuelve al diseño completo. */
+if(PLATFORM==='mobile')(function(){
+  var KEY='pq_optim',on=false,hadLite=false;
+  try{on=localStorage.getItem(KEY)==='1'}catch(e){}
+  var de=document.documentElement,btn=document.createElement('button');
+  btn.id='optbtn';btn.type='button';
+  function paint(){
+    btn.textContent=on?'⚡ Optimizado':'⚡ Optimizar';btn.setAttribute('aria-pressed',on?'true':'false');
+    btn.title=on?'Modo rendimiento activado. Tocá para volver al diseño completo.':'Más FPS y más fluidez: apaga efectos pesados.';
+    var f=document.getElementById('mf_o');if(f)f.textContent=on?'⚡ Optimizado (activo)':'⚡ Optimizar';
+  }
+  function apply(){
+    if(on){hadLite=de.classList.contains('lite');de.classList.add('opt','lite')}
+    else{de.classList.remove('opt');if(!hadLite)de.classList.remove('lite')}
+    /* partículas en curso y confeti: se limpian al activar */
+    if(on){var c=document.querySelectorAll('canvas.ufx,#ufx,.confetti,.sparks,.fws');c.forEach(function(e){if(e.tagName==='CANVAS'){try{e.getContext('2d').clearRect(0,0,e.width,e.height)}catch(x){}}})}
+    paint();
+  }
+  function toggle(){
+    on=!on;try{localStorage.setItem(KEY,on?'1':'0')}catch(e){}
+    apply();
+    if(typeof toast==='function')toast(on?'Optimizado: sin desenfoques, animaciones ni partículas. Más FPS.':'Diseño completo restaurado.');
+  }
+  btn.onclick=toggle;
+  var top=document.querySelector('header.top');
+  if(top)top.appendChild(btn);else document.body.appendChild(btn);
+  /* en la Mega, también en el botón flotante */
+  var fl=document.querySelector('#mfab .mf-l');
+  if(fl){var b2=document.createElement('button');b2.className='mf-i';b2.id='mf_o';b2.onclick=function(){toggle()};fl.insertBefore(b2,fl.firstChild)}
+  apply();
+  /* ahorra batería y CPU cuando la app queda en segundo plano */
+  document.addEventListener('visibilitychange',function(){de.classList.toggle('bgpause',document.hidden)});
 })();
 
 /* ===================== INTERFAZ ===================== */
