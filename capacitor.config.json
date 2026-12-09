@@ -2,5 +2,8 @@
   "appId": "com.potrero.mega",
   "appName": "Potrero Mega",
   "webDir": "www",
-  "backgroundColor": "#08080a"
+  "backgroundColor": "#08080a",
+  "server": {
+    "url": "https://alexanderlinari666-dotcom.github.io/potrero/"
+  }
 }
