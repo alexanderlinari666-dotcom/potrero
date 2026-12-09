@@ -597,6 +597,45 @@ textarea{width:100%;box-sizing:border-box;border-radius:14px;border:1px solid va
 #mfab .mf-i{min-height:44px;padding:.55rem 1rem;border-radius:22px;border:1px solid #ffffff2e;background:#14102ccc;color:#fff;font-size:14px;font-weight:700;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 8px 24px #0009}
 .mega .ukpi{grid-template-columns:repeat(2,1fr)}
 .mega .ukpi div:nth-child(odd):last-child{grid-column:1/-1}
+/* ---- v7.2 arreglos de celular (solo Mega) ---- */
+/* columnas 1fr que empujaban el ancho de la pantalla (Calendario, Apuestas, Entreno) */
+.mega .mrow,.mega .bm-t{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+.mega .bm-list{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.mega .tp-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))}
+.mega .who{flex-wrap:nowrap}.mega .who>b,.mega .who>div{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.mega .mrow .who{overflow:hidden}
+.mega .wrap{overflow-x:clip}
+/* botones y textos demasiado chicos para el dedo */
+.mega .credlink{min-height:44px;padding:.6rem 1.4rem;font-size:12px}
+.mega .fxp{font-size:10px}
+/* iOS: sin esto no se puede escribir en los campos de texto */
+.mega input,.mega textarea,.mega [contenteditable]{-webkit-user-select:text;user-select:text}
+.mega input:not([type=range]):not([type=checkbox]):not([type=radio]),.mega select,.mega textarea{font-size:16px}
+/* ventanas: la barra del navegador móvil achica la pantalla visible */
+.mega .modal{max-height:86vh;max-height:86dvh;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.mega .modal-bg{padding:max(1rem,env(safe-area-inset-top,0px)) max(1rem,env(safe-area-inset-right,0px)) max(1rem,env(safe-area-inset-bottom,0px)) max(1rem,env(safe-area-inset-left,0px))}
+/* buscador de secciones: no queda tapado por el teclado */
+.mega .pq-bg{padding-top:max(env(safe-area-inset-top,0px),6vh);padding-top:max(env(safe-area-inset-top,0px),6dvh)}
+.mega .pq-l{max-height:46vh;max-height:46dvh}
+.mega .pq input{font-size:16px}
+/* botón flotante: respeta el costado con notch y no tapa el aviso emergente */
+#mfab{right:max(16px,env(safe-area-inset-right,0px))}
+#mfab .mf-i{touch-action:manipulation;white-space:nowrap}
+@media(max-height:480px){#mfab{bottom:calc(84px + env(safe-area-inset-bottom,0px))}#mfab.open .mf-l{max-height:calc(100dvh - 170px);overflow:auto}}
+@media(max-width:360px){.mega .ukpi{gap:.45rem}.mega .nav{left:8px;right:8px}}
+/* tarjetas de Entreno y Apuestas: la columna única no puede ser más ancha que la pantalla */
+.mega .tp,.mega .bm{grid-template-columns:minmax(0,1fr)}
+.mega .tp-h,.mega .tp-f,.mega .tp-b{min-width:0}
+.mega .tp-f>*,.mega .tp-b>*{min-width:0}
+@media(max-width:380px){
+  .mega .mrow .mc .who{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .mega .mrow .mc .who svg,.mega .mrow .mc .who img{vertical-align:middle;margin-right:.35rem}
+  .mega .mrow{gap:.4rem}.mega .ms{min-width:60px}
+}
+/* "Tamaño general" grande/muy grande: nada se sale de la pantalla */
+.mega .lgc>*{min-width:0}.mega .lgc b,.mega .lgc small{overflow-wrap:anywhere}
+.mega .btn{max-width:100%;text-align:center}
+.mega .panel,.mega .stat{min-width:0}
 
 </style>
 
@@ -8063,7 +8102,7 @@ if((PLATFORM==='pcp'||MEGA)&&ULTRA){
 /* ===================== v7.1 · MOBILE MEGA ULTRA PREMIUM =====================
    Todo lo de la Ultra (indicadores, Ultra Lab, copias, opciones, vidrio, partículas con el dedo, tema/color propio) + pensado para el celular:
    botón flotante de acciones rápidas, buscador de secciones, deslizar para cambiar de pestaña, vibración al tocar. */
-if(typeof MEGA!=='undefined'&&MEGA&&PLATFORM==='mobile'){
+if(typeof MEGA!=='undefined'&&MEGA&&PLATFORM==='mobile')(function(){
   document.documentElement.classList.add('ultra','mega');
   try{pqTheme(localStorage.getItem('pq_theme')||'esmeralda')}catch(e){}
   var _vp=viewPrem;viewPrem=function(){return _vp().replace('Ultra Premium','Mega Ultra Premium')};
@@ -8073,19 +8112,24 @@ if(typeof MEGA!=='undefined'&&MEGA&&PLATFORM==='mobile'){
   document.getElementById('mf_t').onclick=function(){fab.classList.toggle('open')};
   document.getElementById('mf_s').onclick=function(){fab.classList.remove('open');pqOpen()};
   fab.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.mf-i'))fab.classList.remove('open')});
-  var _rM=render;render=function(){_rM();fab.style.display=(W&&UI.tab!=='carrera'&&UI.tab!=='online')?'':'none'};
+  var _rM=render;render=function(){_rM();fab.classList.remove('open');fab.style.display=(W&&UI.tab!=='carrera'&&UI.tab!=='online')?'':'none'};
+  /* tocar fuera del botón flotante lo cierra */
+  document.addEventListener('pointerdown',function(e){if(fab.classList.contains('open')&&!(e.target.closest&&e.target.closest('#mfab')))fab.classList.remove('open')},{passive:true});
   document.addEventListener('pointerdown',function(e){if(UO.hap&&navigator.vibrate&&e.target.closest&&e.target.closest('button,[data-act],[data-tab]'))navigator.vibrate(8)},{passive:true});
   var sx=0,sy=0,st=0,TB=['inicio','plantilla','mercado','liga'];
-  document.addEventListener('touchstart',function(e){var t=e.touches[0];sx=t.clientX;sy=t.clientY;st=Date.now()},{passive:true});
+  var noSw=0;
+  document.addEventListener('touchstart',function(e){var t=e.touches[0];sx=t.clientX;sy=t.clientY;st=Date.now();
+    /* no cambiar de pestaña al mover un slider, escribir, usar varios dedos o tocar el botón flotante */
+    noSw=e.touches.length>1||!!(e.target.closest&&e.target.closest('input,select,textarea,#mfab,[role=slider],[data-noswipe]'))},{passive:true});
   document.addEventListener('touchend',function(e){
-    if(!UO.swipe||!W||UI.modal||document.getElementById('pq'))return;
+    if(noSw||!UO.swipe||!W||UI.modal||document.getElementById('pq'))return;
     var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;
     if(Math.abs(dx)<80||Math.abs(dy)>45||Date.now()-st>600)return;
     var el=e.target;while(el&&el!==document.body){if(el.scrollWidth>el.clientWidth+4){var ox=getComputedStyle(el).overflowX;if(ox==='auto'||ox==='scroll')return}el=el.parentElement}
     var i=TB.indexOf(UI.tab),n=i+(dx<0?1:-1);if(i<0||n<0||n>=TB.length)return;
     if(UO.hap&&navigator.vibrate)navigator.vibrate(12);pqGo(TB[n]);
   },{passive:true});
-}
+})();
 
 /* ===================== INTERFAZ ===================== */
 var UI2={ns:{cc:0,club:'Atlético Potrero',nt:'auto'},lg:{cc:0,d:0,sub:'tabla',rd:1},mk:{sub:'buscar',pos:'',min:70,age:40,price:'',cc:'',q:''},cp:{sub:'copa',cc:0},st:{cc:0,d:0},nw:'all',hs:{cc:0},modal:null};
@@ -8792,7 +8836,4 @@ window.__P={addSpecialToUser:addSpecialToUser,spFind:spFind,SPECIALS:SPECIALS,st
   bakPut:bakPut,bakGet:bakGet,bakRefresh:bakRefresh,bakRotate:bakRotate,bakAuto:bakAuto,WKEY:WKEY,render:render,user:user};
 Object.assign(window.__P,{watchFromLM:watchFromLM,startWatch:startWatch,UI:UI,viewAdmin:viewAdmin,wageLimit:wageLimit,wcapPct:wcapPct,v6WageAct:v6WageAct,wageCapPanel:wageCapPanel,userBuy:userBuy,userSignFree:userSignFree,userRenewAll:userRenewAll,uclRaceHtml:uclRaceHtml,uclRaceLines:uclRaceLines,crest:crest,CRESTS:CRESTS,viewLib:viewLib,RETOS:RETOS,chCheck:chCheck,chS:chS,chPoints:chPoints,viewRetos:viewRetos,viewSocios:viewSocios,socUser:socUser,sociosN:sociosN,v6SocAct:v6SocAct,LOGROS:LOGROS,txUser:txUser,chemParts:chemParts,roleOf:roleOf,roleKey:roleKey,v6Act:v6Act,v6CycleRole:v6CycleRole,v6SetSty:v6SetSty,viewTactica:viewTactica,STY6:STY6,CUPS:CUPS,cupName:cupName,supName:supName,cupDef:cupDef,fxHtml:fxHtml,fxTap:fxTap,faceSvg:faceSvg,fmCoords:fmCoords,advance:advance,userSetFm:userSetFm,bestXI:bestXI,needOf:needOf,FMS:FMS,FMK:FMK,userFm:userFm,ntAct:ntAct,ntSet:ntSet,viewPlantilla:viewPlantilla,viewMiSel:viewMiSel,pickXI:pickXI,userToggleStarter:userToggleStarter,lu:lu});
 })();
-</script>
-<script>
-if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
 </script>
