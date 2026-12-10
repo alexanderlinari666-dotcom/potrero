@@ -2779,7 +2779,7 @@ function dqTakeJob(id){
 /* acciones de gestión de un club que quedan bloqueadas durante la sanción */
 var DQ_DENY={dobuy:1,doctr:1,dorelease:1,dorenew:1,dosell:1,dosign:1,free:1,hire:1,kidrel:1,kidsell:1,kidsign:1,kidup:1,leaveclub:1,loanin:1,loanout:1,neg:1,offacc:1,offrej:1,release:1,renew:1,renewall:1,sell:1,signbest:1,tog:1,bestxi:1,v6opt:1,autofill:1,autoren:1,autopromo:1,radarapply:1,presbud:1,presleave:1,prestake:1,spnaccept:1,spncancel:1,spnreneg:1,upglv:1,upgsc:1,msearch:1,deloffer:1,addoffer:1,elite:1,maxclub:1,all99:1,takejob:1};
 function dqDeny(a){return !!(DQ_DENY[a]||/^x/.test(a)||/^rx/.test(a))}
-var DQ_OK_TABS={liga:1,calendario:1,copas:1,mundiales:1,stats:1,noticias:1,historia:1,vitrina:1,carrera:1,online:1,admin:1,logros:1,creditos:1};
+var DQ_OK_TABS={liga:1,calendario:1,copas:1,mundiales:1,stats:1,noticias:1,historia:1,vitrina:1,carrera:1,online:1,especiales:1,admin:1,logros:1,creditos:1};
 function dqBlockedTab(t){return dqMgr()&&!DQ_OK_TABS[t]}
 function viewDq(){
   var d=W.dq,u=user(),tot=Math.max(1,d.n),done=clamp(W.year-d.y,0,tot),pct=Math.round(done/tot*100),back=d.end+1;
@@ -7224,7 +7224,7 @@ var PCG=[
   ['Juego',[['inicio','Inicio'],['plantilla','Plantilla'],['mercado','Mercado'],['liga','Liga'],['calendario','Calendario'],['copas','Copas'],['mundiales','Selecciones']]],
   ['Club',[['club','Club'],['tactica','Táctica'],['retos','Retos'],['socios','Socios'],['presi','Presidencia'],['vitrina','Vitrina'],['cantera','Cantera'],['entreno','Entrenamiento'],['prensa','Prensa'],['apuestas','Apuestas']]],
   ['Datos',[['stats','Estadísticas'],['noticias','Noticias'],['historia','Historia']]],
-  ['Más',[['carrera','Carrera'],['online','Online'],['logros','Logros'],['admin','Admin'],['creditos','Créditos']]]
+  ['Más',[['carrera','Carrera'],['online','Online'],['logros','Logros'],['especiales','Especiales'],['admin','Admin'],['creditos','Créditos']]]
 ];
 var PCIC={
   club:'<path d="M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6z"/>',
@@ -7946,13 +7946,14 @@ function v6WageAct(a,d){
 }
 /* ===================== v6.6 · JUGADORES ESPECIALES (Admin) =====================
    Son "fijos" (p.fix): su general no sube ni baja, no tienen cláusula de rescisión y siempre quieren jugar con vos.
-   - Dylan Alejo (199): viene solo en Argentino de Merlo (REAL_SQUADS en 01_base.js). Desde Admin lo podés traer a tu club.
-   - Optimusprime (666) y Nehuen Alexander Linari (999): YA NO se agregan solos. Los ponés vos en tu club desde Admin > Jugadores especiales.
+   - Dylan Alejo (199): viene solo en Argentino de Merlo (REAL_SQUADS en 01_base.js). Desde Especiales lo podés traer a tu club.
+   - Optimusprime (666), Nehuen Alexander Linari (999) y Lautaro Llolo (777): NO se agregan solos. Los ponés vos en tu club desde el apartado Especiales (con contraseña).
    Para sumar otro: nueva fila en SPECIALS {n:nombre, a:edad, o:general (puede pasar de 99), pos:posición, nat:nacionalidad, t:virtud}. */
 var SPECIALS=[
   {n:'Dylan Alejo',a:19,o:199,pos:'Delantero',nat:'Argentina',t:'gol',home:'Argentino de Merlo'},
   {n:'Optimusprime',a:24,o:666,pos:'Delantero',nat:'Argentina',t:'gol'},
-  {n:'Nehuen Alexander Linari',a:19,o:999,pos:'Delantero',nat:'Argentina',t:'gol'}
+  {n:'Nehuen Alexander Linari',a:19,o:999,pos:'Delantero',nat:'Argentina',t:'gol'},
+  {n:'Lautaro Llolo',a:19,o:777,pos:'Delantero',nat:'Argentina',t:'gol'}
 ];
 function spFind(d,name){var r=null;Object.keys(d.pl).forEach(function(k){if(d.pl[k].n===name)r=d.pl[k]});return r}
 /* pone al especial S en el club c del mundo d (lo saca de donde esté). Devuelve el jugador o null si ya estaba ahí. */
@@ -8020,8 +8021,21 @@ function removeSpecialFromUser(k){
   W.news.unshift({y:W.year,w:W.week,k:'c',t:S.n+' deja '+u.n+' y '+where+'.',m:1});
   return {ok:1,msg:S.n+' ya no está en '+u.n+' ('+where+').'};
 }
+/* apartado propio con contraseña: queda abierto hasta cerrar el juego o tocar Bloquear */
+var SP_PASS='7654',SP_OPEN=false;
+function spUnlock(){
+  var el=document.getElementById('sp_pass');
+  if(el&&el.value===SP_PASS){SP_OPEN=true;render()}
+  else{toast('Contraseña incorrecta.');if(el){el.value='';el.focus()}}
+}
+document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target&&e.target.id==='sp_pass'){e.preventDefault();spUnlock()}});
+function viewEspeciales(){
+  var h='<h2>Jugadores especiales</h2>';
+  if(!SP_OPEN)return h+'<div class="panel"><h3>🔒 Apartado protegido</h3><div class="form"><label>Contraseña<input id="sp_pass" type="password" inputmode="numeric" autocomplete="off" maxlength="12"></label></div><div class="row" style="margin-top:.6rem"><button class="btn" data-act="spunlock">Entrar</button></div></div>';
+  return h+specialsPanel()+'<div class="row" style="margin-top:.75rem"><button class="btn ghost" data-act="splock">Bloquear</button></div>';
+}
 function specialsPanel(){
-  var u=user(),h='<div class="panel" style="margin-top:.75rem"><h3>Jugadores especiales</h3><p class="note">Poné en tu club (o sacá de él) a los jugadores de 199, 666 y 999 de general. Solo Dylan Alejo viene solo (en Argentino de Merlo): si lo quitás vuelve ahí. Optimusprime y Nehuen Alexander Linari se sacan del juego al quitarlos y los podés volver a poner cuando quieras.</p>';
+  var u=user(),h='<div class="panel" style="margin-top:.75rem"><h3>Jugadores especiales</h3><p class="note">Poné en tu club (o sacá de él) a los jugadores de 199, 666, 777 y 999 de general. Solo Dylan Alejo viene solo (en Argentino de Merlo): si lo quitás vuelve ahí. Optimusprime, Nehuen Alexander Linari y Lautaro Llolo se sacan del juego al quitarlos y los podés volver a poner cuando quieras.</p>';
   SPECIALS.forEach(function(S,k){
     var p=spFind(W,S.n),mine=!!p&&u.sq.indexOf(p.i)>=0,where=mine?'en tu club':(p&&p.c>=0&&W.clubs[p.c]?'en '+W.clubs[p.c].n:'sin club');
     h+='<div class="offer"><div class="who"><div><b>'+esc(S.n)+'</b><small>'+S.pos+' · '+S.a+' años · '+S.o+' de general · '+esc(where)+'</small></div></div>'+
@@ -8718,7 +8732,6 @@ function viewAdmin(){
       '<label>Playoffs y promoción<select id="w_playoff" data-wcfg="playoff"><option value="1"'+(W.cfg.playoff?' selected':'')+'>Activados</option><option value="0"'+(W.cfg.playoff?'':' selected')+'>Desactivados</option></select></label></div>'+
       '<p class="note">Divisiones actuales: '+W.D+'. Los cambios valen desde el cierre de esta temporada.</p><div class="row"><button class="btn ghost" data-act="adddiv">Agregar una división</button></div></div></div>';
     h+=leaveClubPanel();
-    h+=specialsPanel();
     h+=simAdminPanel();
     h+=perfPanel();
     h+='<div class="panel" style="margin-top:.75rem"><h3>Jugadores de mi plantel</h3><div class="tablewrap"><table><thead><tr><th>Jugador</th><th>Grl</th><th>Pot</th><th>Edad</th><th>Sueldo (M)</th></tr></thead><tbody>'+
@@ -8809,14 +8822,15 @@ IC.entreno='<path d="M3 12h3M18 12h3M6 8v8M18 8v8M6 12h12"/>';IC.prensa='<path d
 IC.presi='<path d="M3 20h18M5 20V9l7-5 7 5v11M9 20v-6h6v6"/>';
 IC.vitrina='<path d="M4 3h16v18H4zM4 9h16M4 15h16M8 6h.01M12 6h.01M8 12h.01M12 12h.01M16 12h.01M8 18h.01"/>';
 IC.creditos='<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>';
+IC.especiales='<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>';
 IC.online='<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.2 3.4 3.2 14.6 0 18M12 3c-3.2 3.4-3.2 14.6 0 18"/>';
-var MORE=[['club','Club'],['tactica','Táctica'],['retos','Retos'],['socios','Socios'],['presi','Presidencia'],['vitrina','Vitrina'],['cantera','Cantera'],['calendario','Calendario'],['copas','Copas'],['mundiales','Selecciones'],['stats','Estadísticas'],['noticias','Noticias'],['entreno','Entrenamiento'],['prensa','Prensa'],['apuestas','Apuestas'],['historia','Historia'],['carrera','Carrera'],['online','Online'],['logros','Logros'],['creditos','Créditos'],['admin','Admin'],['prem','Mega Ultra Premium'],['ultra','Ultra Lab'],['opts','Opciones']];
+var MORE=[['club','Club'],['tactica','Táctica'],['retos','Retos'],['socios','Socios'],['presi','Presidencia'],['vitrina','Vitrina'],['cantera','Cantera'],['calendario','Calendario'],['copas','Copas'],['mundiales','Selecciones'],['stats','Estadísticas'],['noticias','Noticias'],['entreno','Entrenamiento'],['prensa','Prensa'],['apuestas','Apuestas'],['historia','Historia'],['carrera','Carrera'],['online','Online'],['logros','Logros'],['creditos','Créditos'],['especiales','Especiales'],['admin','Admin'],['prem','Mega Ultra Premium'],['ultra','Ultra Lab'],['opts','Opciones']];
 function ico(k){return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">'+IC[k]+'</svg>'}
 function moverPill(){var n=document.getElementById('nav'),a=n.querySelector('[aria-current=true]'),p=n.querySelector('.pill');if(!a){p.style.width='0';return}p.style.width=a.offsetWidth+'px';p.style.transform='translateX('+a.offsetLeft+'px)'}
 window.addEventListener('resize',moverPill);
 function render(){
   if(W)dqMig();
-  var allTabs=W?['inicio','club','tactica','retos','socios','presi','vitrina','cantera','plantilla','mercado','liga','calendario','copas','mundiales','stats','noticias','entreno','prensa','apuestas','historia','carrera','online','admin','logros','creditos','prem','ultra','opts']:['inicio','carrera','online','admin','logros','creditos'];
+  var allTabs=W?['inicio','club','tactica','retos','socios','presi','vitrina','cantera','plantilla','mercado','liga','calendario','copas','mundiales','stats','noticias','entreno','prensa','apuestas','historia','carrera','online','especiales','admin','logros','creditos','prem','ultra','opts']:['inicio','carrera','online','admin','logros','creditos'];
   if(allTabs.indexOf(UI.tab)<0)UI.tab='inicio';
   var items=W?[['inicio','Inicio'],['plantilla','Plantilla'],['mercado','Mercado'],['liga','Liga'],['mas','Más']]:[['inicio','Inicio'],['carrera','Carrera'],['online','Online'],['logros','Logros'],['admin','Admin']];
   var activeNav=W?(['inicio','plantilla','mercado','liga'].indexOf(UI.tab)>=0?UI.tab:'mas'):UI.tab;
@@ -8833,7 +8847,7 @@ function render(){
   if(W&&W.pendB>=0&&!UI.modal&&!mgrRetired())UI.modal={type:'bribe',mi:W.pendB};
   var v;checkLogros();
   try{
-    v=W&&mgrRetBlocked(UI.tab)?viewRetiro():dqBlockedTab(UI.tab)?viewDq():UI.tab==='tactica'?viewTactica():UI.tab==='retos'?viewRetos():UI.tab==='socios'?viewSocios():UI.tab==='online'?viewOnline():UI.tab==='logros'?viewLogros():UI.tab==='creditos'?viewCreditos():UI.tab==='inicio'?viewInicio():UI.tab==='club'?viewClub():UI.tab==='presi'?viewPresi():UI.tab==='vitrina'?viewVitrina():UI.tab==='cantera'?viewCantera():UI.tab==='plantilla'?viewPlantilla():UI.tab==='mercado'?viewMercado():UI.tab==='liga'?viewLiga():UI.tab==='calendario'?viewCalendario():UI.tab==='mundiales'?viewMundiales():UI.tab==='copas'?viewCopas():UI.tab==='stats'?viewStats():UI.tab==='noticias'?viewNoticias():UI.tab==='entreno'?viewEntreno():UI.tab==='prensa'?viewPrensa():UI.tab==='apuestas'?viewApuestas():UI.tab==='prem'?viewPrem():UI.tab==='ultra'?viewUltra():UI.tab==='opts'?viewOpts():UI.tab==='historia'?viewHistoria():UI.tab==='admin'?viewAdmin():viewCarrera();
+    v=W&&mgrRetBlocked(UI.tab)?viewRetiro():dqBlockedTab(UI.tab)?viewDq():UI.tab==='tactica'?viewTactica():UI.tab==='retos'?viewRetos():UI.tab==='socios'?viewSocios():UI.tab==='online'?viewOnline():UI.tab==='logros'?viewLogros():UI.tab==='creditos'?viewCreditos():UI.tab==='inicio'?viewInicio():UI.tab==='club'?viewClub():UI.tab==='presi'?viewPresi():UI.tab==='vitrina'?viewVitrina():UI.tab==='cantera'?viewCantera():UI.tab==='plantilla'?viewPlantilla():UI.tab==='mercado'?viewMercado():UI.tab==='liga'?viewLiga():UI.tab==='calendario'?viewCalendario():UI.tab==='mundiales'?viewMundiales():UI.tab==='copas'?viewCopas():UI.tab==='stats'?viewStats():UI.tab==='noticias'?viewNoticias():UI.tab==='entreno'?viewEntreno():UI.tab==='prensa'?viewPrensa():UI.tab==='apuestas'?viewApuestas():UI.tab==='prem'?viewPrem():UI.tab==='ultra'?viewUltra():UI.tab==='opts'?viewOpts():UI.tab==='historia'?viewHistoria():UI.tab==='especiales'?viewEspeciales():UI.tab==='admin'?viewAdmin():viewCarrera();
   }catch(e){v='<div class="panel"><b>Error al mostrar esta pantalla.</b><p class="note">'+esc(e.message)+'</p></div>'}
   UI.lastTab=UI.tab;document.getElementById('app').innerHTML=(UI.tab==='carrera'||UI.tab==='online'||UI.tab==='admin'&&!W?'':bar)+v+modalHtml()+wcOverlay()+(UI.tab==='carrera'&&S.player&&S.player.celeb?celebHtml(S.player):UI.tab==='carrera'&&S.player&&S.player.invite&&!S.player.invSeen&&S.player.phase==='review'?inviteHtml(S.player):'');
   requestAnimationFrame(countUp);save();
@@ -8936,7 +8950,7 @@ document.addEventListener('click',function(e){
   else if(a==='spncancel'){afterAct(spnCancel(d.s));return}
   else if(a==='spnreneg'){afterAct(spnReneg(d.s));return}
   else if(a==='all99'){afterAct(userAll99());return}
-  else if(a.indexOf('pq_')===0){pqAct(a,d);return}else if(a==='addspecial'){afterAct(addSpecialToUser(+d.i));return}else if(a==='perfopt'){afterAct(perfOptimize());return}else if(a==='perfoff'){afterAct(perfRestore());return}else if(a==='rmspecial'){afterAct(removeSpecialFromUser(+d.i));return}else if(a==='togsim'){W.simOn=!W.simOn;afterAct({msg:'Simular temporada '+(W.simOn?'activado':'desactivado')});return}
+  else if(a==='spunlock'){spUnlock();return}else if(a==='splock'){SP_OPEN=false;render();return}else if(a.indexOf('pq_')===0){pqAct(a,d);return}else if(a==='addspecial'){afterAct(addSpecialToUser(+d.i));return}else if(a==='perfopt'){afterAct(perfOptimize());return}else if(a==='perfoff'){afterAct(perfRestore());return}else if(a==='rmspecial'){afterAct(removeSpecialFromUser(+d.i));return}else if(a==='togsim'){W.simOn=!W.simOn;afterAct({msg:'Simular temporada '+(W.simOn?'activado':'desactivado')});return}
   else if(a==='all99c'){if(!S.player){toast('Todavía no creaste tu jugador.');return}toast(careerAll99(S.player).msg)}
   else if(a==='leaveclub'){var lvc=document.getElementById('lv_club');afterAct(userMoveClub(lvc?lvc.value:''));return}
   else if(a==='mgrretire'){if(!confirm('¿Seguro que querés retirarte como '+(isPres()?'presidente':'DT')+'? Después podés volver a dirigir desde la pantalla de retiro.'))return;afterAct(mgrRetire());return}
