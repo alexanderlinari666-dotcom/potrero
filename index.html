@@ -1404,7 +1404,7 @@ function compName(m){
     case 'K':return 'Copa Intercontinental · '+['','Octavos','Cuartos','Semifinal','Final'][m.rd]+legTxt(m);
     case 'U':return 'Champions League · Fase de liga · Fecha '+m.rd;
     case 'V':return (W.ucl&&W.ucl.l10?'Liga de Campeones de la década':'Champions League · Edición Limitada')+' · Fecha '+m.rd;
-    case 'X':return 'Champions League'+(W.ucl&&W.ucl.lim?' · Edición Limitada':'')+' · '+(W.ucl&&W.ucl.lim?(W.ucl.l6?['','Cuartos de final','','Final']:['','','','Final'])[m.rd]:['Octavos','Cuartos','Semifinal','Final'][m.rd]);
+    case 'X':return 'Champions League'+(W.ucl&&W.ucl.lim?' · Edición Limitada':'')+' · '+(W.ucl&&W.ucl.lim?(W.ucl.l8?['','Cuartos de final','Semifinal','Final']:W.ucl.l6?['','Cuartos de final','','Final']:['','','','Final'])[m.rd]:['Octavos','Cuartos','Semifinal','Final'][m.rd])+(W.ucl&&W.ucl.l8?legTxt(m):'');
     case 'T':return thirdName(m)+' · Tercer puesto';
     case 'H':return 'Copa Challenger · Grupo '+String.fromCharCode(65+m.g)+' · Fecha '+m.rd;
     case 'B':case 'J':return libName(m);
@@ -1436,8 +1436,11 @@ function simMatch(m){
   }
   else if(m.k!=='L'&&m.k!=='G'&&m.k!=='H'&&m.k!=='B'&&m.k!=='U'&&m.k!=='V'){
     if(m.hg===m.ag){
+      if(m.fin===1)m.wn=null;   /* final de la Edición Limitada: si empatan hay vuelta (v7.5) */
+      else{
       var ph=clamp(.5+(lh.s.ovr-la.s.ovr)/200,.35,.65),hw=Math.random()<ph,wn=rnd(3,5),ls=Math.max(0,wn-rnd(1,2));
       m.pen=hw?[wn,ls]:[ls,wn];m.wn=hw?m.h:m.a;
+      }
     }else m.wn=m.hg>m.ag?m.h:m.a;
   }
   m.done=1;
@@ -2769,7 +2772,7 @@ function dqTakeJob(id){
   return r;
 }
 /* acciones de gestión de un club que quedan bloqueadas durante la sanción */
-var DQ_DENY={dobuy:1,doctr:1,dorelease:1,dorenew:1,dosell:1,dosign:1,free:1,hire:1,kidrel:1,kidsell:1,kidsign:1,kidup:1,leaveclub:1,loanin:1,loanout:1,neg:1,offacc:1,offrej:1,release:1,renew:1,renewall:1,sell:1,signbest:1,tog:1,bestxi:1,autofill:1,autoren:1,autopromo:1,radarapply:1,presbud:1,presleave:1,prestake:1,spnaccept:1,spncancel:1,spnreneg:1,upglv:1,upgsc:1,msearch:1,deloffer:1,addoffer:1,elite:1,maxclub:1,all99:1,takejob:1};
+var DQ_DENY={dobuy:1,doctr:1,dorelease:1,dorenew:1,dosell:1,dosign:1,free:1,hire:1,kidrel:1,kidsell:1,kidsign:1,kidup:1,leaveclub:1,loanin:1,loanout:1,neg:1,offacc:1,offrej:1,release:1,renew:1,renewall:1,sell:1,signbest:1,tog:1,bestxi:1,v6opt:1,autofill:1,autoren:1,autopromo:1,radarapply:1,presbud:1,presleave:1,prestake:1,spnaccept:1,spncancel:1,spnreneg:1,upglv:1,upgsc:1,msearch:1,deloffer:1,addoffer:1,elite:1,maxclub:1,all99:1,takejob:1};
 function dqDeny(a){return !!(DQ_DENY[a]||/^x/.test(a)||/^rx/.test(a))}
 var DQ_OK_TABS={liga:1,calendario:1,copas:1,mundiales:1,stats:1,noticias:1,historia:1,vitrina:1,carrera:1,online:1,admin:1,logros:1,creditos:1};
 function dqBlockedTab(t){return dqMgr()&&!DQ_OK_TABS[t]}
@@ -4321,9 +4324,12 @@ var UPAIR=[[0,15],[7,8],[3,12],[4,11],[1,14],[6,9],[2,13],[5,10]];  /* cruces po
 var UCW=[4,7,10,13];               /* fechas de la fase de liga */
 var ULW=[4,7,10,13,16,25,26];      /* fechas de la Edición Limitada (una por ronda: con 6 clubes se usan 5) */
 var UKW={1:25,2:26,3:28};          /* cuartos, semifinales y final */
+/* v7.5 · Edición Limitada nueva (U.l8): 8 clubes, cuartos y semifinales ida y vuelta, final a un partido (si empatan se juega la vuelta). Todo en cancha neutral.
+   UL8W: fechas de cada ronda; la 4 es la vuelta de la final, que solo existe si la final termina empatada. */
+var UL8W={1:[20,21],2:[23,24],3:[25],4:26};
 function uclIsLim(y){return y>=UCL_FIRST&&(y-UCL_FIRST)%UCL_EVERY===0}
 function uclNextLim(y){while(!uclIsLim(y))y++;return y}
-function uclWF(U){return U.lim&&!U.l6&&!U.l10}   /* ediciones viejas: gana el que más partidos gana */
+function uclWF(U){return U.lim&&!U.l6&&!U.l10&&!U.l8}   /* ediciones viejas: gana el que más partidos gana */
 function uclRank(rows,lim){
   return Object.keys(rows).map(function(k){return rows[k]}).sort(function(a,b){
     return (lim?b.w-a.w:0)||b.pts-a.pts||(b.gf-b.ga)-(a.gf-a.ga)||b.gf-a.gf||W.clubs[b.id].rep-W.clubs[a.id].rep||a.id-b.id});
@@ -4335,23 +4341,26 @@ function uclCounts(Y,L){
   return cnt;
 }
 /* carrera por los 8 cupos de la próxima Edición Limitada. Se muestra desde que termina la primera Edición Limitada (UCL_RACE_FROM) */
-var UCL_RACE_FROM=UCL_FIRST;
+var UCL_RACE_FROM=0;   /* v7.5: la carrera se ve desde la primera temporada */
 function uclRaceData(Y){
   if(Y<UCL_RACE_FROM)return null;
   var L=uclNextLim(Y+1),cnt=uclCounts(Y,L),u=user();
   var rows=W.clubs.filter(function(c){return cnt[c.i]>0&&!dqBan(c.i,L)}).sort(function(a,b){return cnt[b.i]-cnt[a.i]||b.rep-a.rep||a.i-b.i}).map(function(c){return {i:c.i,n:c.n,t:cnt[c.i]}});
   var pos=0;rows.forEach(function(r,i){if(r.i===u.i)pos=i+1});
-  return {L:L,left:L-1-Y,spots:UCL_LIM_N,rows:rows.slice(0,UCL_LIM_N+2),mine:{pos:pos,t:cnt[u.i]||0,n:u.n},cut:rows[UCL_LIM_N-1]?rows[UCL_LIM_N-1].t:0,total:rows.length};
+  return {L:L,left:L-1-Y,y0:L-UCL_EVERY,spots:UCL_LIM_N,rows:rows.slice(0,UCL_LIM_N+2),mine:{pos:pos,t:cnt[u.i]||0,n:u.n},cut:rows[UCL_LIM_N-1]?rows[UCL_LIM_N-1].t:0,total:rows.length};
 }
 function uclRace(sum,u,Y){sum.race=uclRaceData(Y)}
 function uclRaceLines(R){
-  var o=[R.left>0?'Faltan '+R.left+' temporada'+(R.left>1?'s':'')+' para la Edición Limitada '+R.L+'. Entran los '+R.spots+' clubes con más títulos desde '+(R.L-UCL_EVERY)+'.':'La lista de la Edición Limitada '+R.L+' quedó cerrada: estos son los '+R.spots+' que entran.'];
+  var o=[R.left>0?'Faltan '+(R.left+1)+' temporadas para la Edición Limitada de la Champions ('+R.L+', se juega cada '+UCL_EVERY+' años). Entran los '+R.spots+' clubes con más títulos ganados entre '+R.y0+' y '+(R.L-1)+'.':'La Edición Limitada '+R.L+' se juega la próxima temporada. La lista quedó cerrada: estos son los '+R.spots+' que entran.'];
+  if(R.rows.length)o.push('Lidera '+R.rows[0].n+' con '+R.rows[0].t+' título'+(R.rows[0].t>1?'s':'')+'.');
+  else o.push('Todavía nadie ganó títulos en este conteo.');
   R.rows.forEach(function(r,i){o.push((i+1)+'. '+r.n+' · '+r.t+' título'+(r.t>1?'s':'')+(i<R.spots?(i===R.spots-1&&R.rows[i+1]&&R.rows[i+1].t===r.t?' · entra, pero hay empate (desempata la reputación)':' · entra'):' · quedaría afuera'))});
   if(R.total<R.spots)o.push('Quedan '+(R.spots-R.total)+' cupo'+(R.spots-R.total>1?'s':'')+' libre'+(R.spots-R.total>1?'s':'')+' que se asignan por reputación.');
   var m=R.mine;
   if(m.pos>0&&m.pos<=R.spots)o.push('Tu club está '+m.pos+'º con '+m.t+' título'+(m.t>1?'s':'')+': hoy entraría.');
   else if(m.pos>R.spots)o.push('Tu club está '+m.pos+'º con '+m.t+' título'+(m.t>1?'s':'')+': necesitás al menos '+(R.cut+(m.t<=R.cut?1:0))+' para meterte entre los '+R.spots+'.');
   else o.push('Tu club todavía no ganó títulos en este conteo: necesitás al menos '+(R.cut+1)+' para meterte entre los '+R.spots+'.');
+  o.push('Formato: cuartos y semifinales a ida y vuelta; la final es a un partido y, si empatan, se juega la vuelta. Todo en cancha neutral. Después de la edición el conteo arranca de cero.');
   return o;
 }
 function uclRaceHtml(){
@@ -4416,11 +4425,10 @@ function thirdHtml(src,cc){
 function genUcl(){
   var lim=uclIsLim(W.year),ids,P,i;
   if(lim){
-    ids=(W.uclQ&&W.uclQ.length>=4?W.uclQ:W.clubs.filter(function(c){return c.d===0}).sort(function(a,b){return b.rep-a.rep}).map(function(c){return c.i})).slice(0,UCL_LIM_N);
-    if(ids.length<4){W.ucl=null;return}
-    W.ucl={y:W.year,lim:1,l10:1,teams:ids.slice(),tab:{},next:[],champ:-1,runner:-1,why:W.uclWhy||{}};
-    ids.forEach(function(id){W.ucl.tab[id]=emptyRow(id)});
-    roundRobin(ids).forEach(function(r,ri){r.forEach(function(m){addMatch({w:ULW[ri],k:'V',rd:ri+1,h:m[0],a:m[1]})})});
+    ids=(W.uclQ&&W.uclQ.length>=UCL_LIM_N?W.uclQ:W.clubs.filter(function(c){return c.d===0}).sort(function(a,b){return b.rep-a.rep}).map(function(c){return c.i})).slice(0,UCL_LIM_N);
+    if(ids.length<UCL_LIM_N){W.ucl=null;return}
+    /* v7.5: eliminatorias (cuartos, semis ida y vuelta, final) en cancha neutral; los cruces salen de los títulos de la década (1.º vs 8.º, 4.º vs 5.º, 2.º vs 7.º, 3.º vs 6.º) */
+    W.ucl={y:W.year,lim:1,l8:1,teams:ids.slice(),cnt:uclCounts(W.year-1,W.year),next:[],champ:-1,runner:-1,why:W.uclWhy||{}};
     return;
   }
   ids=(W.uclQ&&W.uclQ.length>=UCL_N?W.uclQ:W.clubs.filter(function(c){return c.d===0}).sort(function(a,b){return b.rep-a.rep}).map(function(c){return c.i})).slice(0,UCL_N);
@@ -4429,11 +4437,22 @@ function genUcl(){
 }
 function uclSetup(w){
   var U=W.ucl;if(!U)return;
+  if(U.l8){for(var r8=1;r8<=3;r8++)if(UL8W[r8][0]===w)uclKO8(r8);return}
   if(U.l10)return;   /* es una liga: no hay llaves, el campeón sale de la tabla */
   if(U.lim&&U.l6){if(w===UKW[1])uclKO(1);if(w===UKW[3])uclKO(3);return}   /* nueva Edición Limitada: liga de 6, cuartos de 4 y final */
   if(U.lim){if(w===UKW[3])uclKO(3);return}
   if(U.f16&&w===UK0)uclKO(0);
   for(var rd=1;rd<=3;rd++)if(UKW[rd]===w)uclKO(rd);
+}
+function uclKO8(rd){
+  var U=W.ucl,t=U.teams,alive;
+  if(rd===1){alive=[t[0],t[7],t[3],t[4],t[1],t[6],t[2],t[5]]}else alive=U.next;
+  U.next=[];
+  for(var i=0;i+1<alive.length;i+=2){
+    var h=alive[i],a=alive[i+1];
+    if(rd===3)addMatch({w:UL8W[3][0],k:'X',rd:3,h:h,a:a,neu:1,fin:1});
+    else{var m1=addMatch({w:UL8W[rd][0],k:'X',rd:rd,h:h,a:a,leg:1,neu:1});addMatch({w:UL8W[rd][1],k:'X',rd:rd,h:a,a:h,leg:2,l1:m1.i,neu:1})}
+  }
 }
 function uclKO(rd){
   var U=W.ucl,alive=[];
@@ -4479,6 +4498,10 @@ function uclResult(m){
     }
     return}
   if(m.k==='X'){
+    if(m.wn==null){   /* ida de una llave o final empatada (v7.5): la final empatada se define en una vuelta, también neutral */
+      if(m.fin===1){addMatch({w:UL8W[4],k:'X',rd:3,h:m.a,a:m.h,leg:2,l1:m.i,neu:1,fin:2});news('La final de la Champions League (Edición Limitada) terminó empatada: se juega la vuelta.','c',1)}
+      return;
+    }
     if(m.rd===3){U.champ=m.wn;U.runner=m.wn===m.h?m.a:m.h;news(W.clubs[m.wn].n+' es campeón de la Champions League'+(U.lim?' (Edición Limitada)':'')+'.','c',1)}
     else U.next.push(m.wn);
   }
@@ -4506,7 +4529,8 @@ function uclTableHtml(U,limit){
 }
 function viewUcl(){
   var U=W.ucl,h='',ny=uclNextLim(W.year+(U?0:1));
-  var nxt='<p class="note">Próxima Edición Limitada: <b>'+uclNextLim(W.year)+'</b> (cada '+UCL_EVERY+' años). Es la Liga de Campeones de la década: juegan los '+UCL_LIM_N+' clubes que más títulos ganaron en los últimos 10 años (liga, copas, Supercopa, Intercontinental, Champions...). Se juega todos contra todos y gana el primero de la tabla. Esa edición la juegan solo ellos; después el conteo arranca de cero y hay que volver a ganárselo en los siguientes 10 años.</p>'+uclRaceHtml();
+  var nl=uclNextLim(W.year),left8=nl-W.year;
+  var nxt='<p class="note">Próxima Edición Limitada: <b>'+nl+'</b> ('+(left8>0?'faltan '+left8+' temporada'+(left8>1?'s':''):'es esta temporada')+'; se juega cada '+UCL_EVERY+' años). Es la Liga de Campeones de la década: juegan los '+UCL_LIM_N+' clubes que más títulos ganaron en los 10 años anteriores (liga, copas, Supercopa, Intercontinental, Champions...). Se juega por eliminatorias: cuartos de final y semifinales a ida y vuelta, y la final a un partido (si empatan, se juega la vuelta). Todo en cancha neutral. Esa edición la juegan solo ellos; después el conteo arranca de cero y hay que volver a ganárselo en los siguientes 10 años.</p>'+uclRaceHtml();
   if(!U)return '<div class="panel" style="margin-top:.75rem"><h3>Champions League</h3><p class="note">La Champions League empieza en la próxima temporada. Juegan solo 16 clubes, todo eliminatorias.</p>'+nxt+'</div>';
   if(U.f16){
     var mine16=U.teams.indexOf(W.user)>=0,nm16={0:'Octavos de final',1:'Cuartos de final',2:'Semifinales',3:'Final'},wk16={0:UK0,1:UKW[1],2:UKW[2],3:UKW[3]};
@@ -4519,6 +4543,17 @@ function viewUcl(){
     [0,1,2,3].forEach(function(rd){var ms=ko16.filter(function(m){return m.rd===rd});
       h+='<div class="panel" style="margin-top:.6rem"><h3>'+nm16[rd]+' · fecha '+wk16[rd]+'</h3>'+(ms.length?ms.map(function(m){return mline(m,0)}).join(''):'<p class="muted">Por definirse.</p>')+'</div>'});
     return h+thirdHtml('X')+'<div style="margin-top:.75rem">'+nxt+'</div>';
+  }
+  if(U.l8){
+    var mine8=U.teams.indexOf(W.user)>=0,nm8={1:'Cuartos de final (ida y vuelta)',2:'Semifinales (ida y vuelta)',3:'Final'},wk8={1:UL8W[1].join(' y '),2:UL8W[2].join(' y '),3:UL8W[3][0]+' (si empatan, vuelta en la '+UL8W[4]+')'};
+    h+='<div class="panel" style="margin:.75rem 0"><h3>⭐ Champions League '+U.y+' · Edición Limitada</h3><p class="note">Los '+U.teams.length+' clubes con más títulos de la década. Cuartos de final y semifinales a ida y vuelta; la final es a un partido y, si empatan, se juega la vuelta. Todos los partidos son en cancha neutral.</p>'+
+      '<div class="note">'+U.teams.map(function(id,i){var n=(U.cnt||{})[id];return (i+1)+'. '+esc(W.clubs[id].n)+(n!=null?' · '+n+' título'+(n===1?'':'s'):'')+' · '+esc((U.why||{})[id]||'clasificado')}).join('<br>')+'</div>'+
+      '<p class="'+(mine8?'good':'muted')+'"><b>'+(mine8?'Tu club juega esta edición.':'Tu club no clasificó a esta edición.')+'</b></p>'+
+      (U.champ>=0?'<p><b>Campeón:</b> '+ct(U.champ,22)+(U.runner>=0?' · subcampeón '+ct(U.runner,18):'')+'</p>':'')+'</div>';
+    var ko8=W.matches.filter(function(m){return m.k==='X'});
+    [1,2,3].forEach(function(rd){var ms=ko8.filter(function(m){return m.rd===rd});
+      h+='<div class="panel" style="margin-top:.6rem"><h3>'+nm8[rd]+' · fecha '+wk8[rd]+'</h3>'+(ms.length?ms.map(function(m){return mline(m,0)}).join(''):'<p class="muted">Por definirse.</p>')+'</div>'});
+    return h+'<div style="margin-top:.75rem">'+nxt+'</div>';
   }
   var lim=!!U.lim,mine=U.teams.indexOf(W.user)>=0;
   h+='<div class="panel" style="margin:.75rem 0"><h3>⭐ '+(U.l10?'Liga de Campeones de la década '+U.y:'Champions League '+U.y+(lim?' · Edición Limitada':''))+'</h3>';
@@ -6118,11 +6153,16 @@ window.__PX.m=function(){return {userBuy:userBuy,userSell:userSell,userSignFree:
    Al abrir el juego por primera vez después de actualizar, aparece un cuadro con lo que trae la versión nueva
    y lo que se quitó o cambió. Se muestra una sola vez por versión (queda anotado en este navegador) y se puede
    volver a ver desde Admin. Para la próxima versión: cambiá GAME_VERSION y completá NOVEDADES (nuevo, cambia, quita). */
-var GAME_VERSION='7.4';
+var GAME_VERSION='7.6';
 var NOVEDADES={
-  v:'7.4',
-  t:'Terminar temporada sin pausas (Ultra y Mega Ultra), Simular temporada desde Admin y especiales que se pueden quitar',
+  v:'7.6',
+  t:'Vuelve el botón Optimizar: arma la mejor formación, once, roles y táctica',
   nuevo:[
+    'Botón Optimizar (en Plantilla y en Táctica y química): prueba las 8 formaciones, arma el mejor once para cada una cambiando jugador por jugador, elige el mejor rol de cada uno (si su virtud calza rinde más) y busca el mejor estilo y las mejores instrucciones entre 486 combinaciones. Usa la fuerza real del juego (medias, virtudes, roles, química y familiaridad con la formación), solo con jugadores sin lesión ni suspensión. Si lo que tenías ya era lo mejor, no toca nada.',
+    '--- Versión 7.5 y anteriores ---',
+    'Edición Limitada de la Champions (cada 10 años: 2036, 2046...): ahora se juega por eliminatorias con los 8 clubes que más títulos ganaron en los 10 años anteriores. Cuartos de final y semifinales a ida y vuelta; la final es a un partido y, si empatan, se juega la vuelta. Todos los partidos son en cancha neutral. Los cruces salen del ranking de títulos (1.º vs 8.º, 4.º vs 5.º, 2.º vs 7.º, 3.º vs 6.º).',
+    'Resumen de fin de temporada: desde la primera temporada aparece la carrera por la Edición Limitada con cuántas temporadas faltan, quién lidera, los 10 primeros del ranking de títulos de la década (los 8 primeros entran), qué le falta a tu club y el formato. El conteo arranca de cero después de cada edición.',
+    '--- Versión 7.4 y anteriores ---',
     'Terminar temporada sin pausas (solo PC Ultra Premium y Mobile Mega Ultra Premium): el botón de arriba, la barra lateral, la pestaña Ultra Premium, Ctrl+K y el botón flotante del celular juegan todas las fechas que faltan de una sola vez, sin frenar en semifinales, finales ni sobornos.',
     'Admin > Botón Simular temporada: en Web, PC, Mobile y PC Premium el botón "Simular temporada" se puede activar o desactivar desde Admin (viene desactivado). Activado funciona como antes: se frena en semifinales, finales y sobornos.',
     'Admin > Jugadores especiales: ahora además de "Poner en mi club" hay un botón "Quitar de mi club" para Dylan Alejo, Optimusprime y Nehuen Alexander Linari. Dylan vuelve a Argentino de Merlo; los otros dos salen del juego y los podés volver a poner cuando quieras.',
@@ -6149,6 +6189,11 @@ var NOVEDADES={
     'Socios del club (menú Socios): cantidad de socios, ánimo de la hinchada, 4 cuotas sociales, campañas de captación, ranking de los clubes más populares e historial. Los socios pagan cuota todas las semanas y se van o llegan según resultados, títulos y descensos.'
   ],
   cambia:[
+    'Optimizar cambia formación, once, roles, estilo e instrucciones de una sola vez. Mirá el aviso al terminar: dice la formación elegida, el estilo, la química y la media del once con el antes y el después.',
+    '--- Versión 7.5 y anteriores ---',
+    'La Edición Limitada dejó de ser una liga de todos contra todos: ahora es una llave de eliminación. Las partidas que ya tenían la edición en curso la terminan con el formato anterior; las siguientes usan el nuevo.',
+    'La carrera por la Edición Limitada se ve desde la primera temporada (antes recién después de 2036).',
+    '--- Versión 7.4 y anteriores ---',
     'El botón "Simular temporada" ya no aparece de entrada en Web, PC, Mobile y PC Premium (se activa desde Admin). En PC Premium también se oculta "Simular hasta fin de temporada" de la pestaña Premium y de la barra lateral hasta que lo actives.',
     'En Ultra y Mega Ultra, "Simular hasta fin de temporada" pasó a llamarse "Terminar temporada" y ya no se frena.',
     '--- Versión 6.6 y anteriores ---',
@@ -6161,6 +6206,10 @@ var NOVEDADES={
     'La química, el estilo y los roles afectan la fuerza del equipo. Los rivales de la IA también tienen estilo y química propios. Las partidas viejas siguen funcionando.'
   ],
   quita:[
+    'Nada se quita en esta versión.',
+    '--- Versión 7.5 y anteriores ---',
+    'Se quita la liga de 8 clubes (7 fechas, todos contra todos) de la Edición Limitada: la reemplazan las eliminatorias.',
+    '--- Versión 7.4 y anteriores ---',
     'El botón "Simular temporada" de la barra de arriba (Web, PC, Mobile y PC Premium) queda oculto por defecto; se vuelve a mostrar desde Admin > Botón Simular temporada.',
     '--- Versión 6.6 y anteriores ---',
     'Optimusprime (666) y Nehuen Alexander Linari (999) ya no se agregan solos al empezar una partida nueva ni a las partidas viejas: ahora los ponés vos desde Admin. Si ya los tenías en tu club se quedan.'
@@ -7497,7 +7546,7 @@ function v6CycleRole(id){
 function chemBar(v){return '<div class="cbar" role="progressbar" aria-valuenow="'+v+'" aria-valuemin="0" aria-valuemax="100"><i style="width:'+v+'%"></i></div>'}
 function viewTactica(){
   var u=user(),T=txUser(),xi=bestXI(u,u.lineup),P=chemParts(u,xi,T),s=lu(u).s;
-  var h='<h2>Táctica y química</h2><div class="grid stats">'+st('Química',P.total+' · '+chemLabel(P.total))+st('Estilo',STY6[T.st].n)+st('Formación',FMS[userFm()][0])+st('Media del once',s.ovr.toFixed(1))+'</div>';
+  var h='<h2>Táctica y química</h2><div class="row" style="margin-bottom:.5rem"><button class="btn" data-act="v6opt">Optimizar</button></div><div class="grid stats">'+st('Química',P.total+' · '+chemLabel(P.total))+st('Estilo',STY6[T.st].n)+st('Formación',FMS[userFm()][0])+st('Media del once',s.ovr.toFixed(1))+'</div>';
   h+='<div class="panel" style="margin-top:.75rem"><h3>Química del equipo</h3>'+chemBar(P.total)+'<p class="note" style="margin:.4rem 0 0">Años juntos <b>+'+P.yrs+'</b> · Compatriotas <b>+'+P.nat+'</b> · Familiaridad con la formación <b>+'+P.fam+'</b> · Líderes <b>+'+P.lid+'</b> · Roles que calzan <b>+'+P.fit+'</b>. Con química alta el equipo rinde hasta ~2 puntos más; con química baja, menos. Fichar mucho la baja.</p></div>';
   h+='<div class="panel" style="margin-top:.75rem"><h3>Estilo de juego</h3><div class="subtabs">'+STY6_IDS.map(function(k){return '<button data-act="v6sty" data-v="'+k+'" aria-pressed="'+(T.st===k)+'">'+STY6[k].n+'</button>'}).join('')+'</div><p class="note">'+esc(STY6[T.st].t)+'</p></div>';
   h+='<div class="panel" style="margin-top:.75rem"><h3>Formación</h3>'+fmBtns('userfm',userFm())+'</div>';
@@ -7505,8 +7554,73 @@ function viewTactica(){
   h+='<div class="panel" style="margin-top:.75rem"><h3>Roles del once</h3><p class="note">Tocá el rol para cambiarlo. Si la virtud del jugador calza con el rol, rinde más (✔).</p><div class="tablewrap"><table><thead><tr><th>Pos</th><th>Jugador</th><th class="num">Grl</th><th class="num">Años</th><th>Rol</th></tr></thead><tbody>'+xi.map(function(p){touchP(p);var tr=TRAITS[p.t];return '<tr><td>'+p.pos.slice(0,3)+'</td><td>'+esc(p.n)+(tr?' <small class="muted">'+tr.n+'</small>':'')+'</td><td class="num">'+p.o+'</td><td class="num">'+Math.max(0,W.year-p.cs)+'</td><td><button class="btn ghost" data-act="v6rol" data-id="'+p.i+'">'+roleOf(p).n+(roleFit(p)?' ✔':'')+'</button></td></tr>'}).join('')+'</tbody></table></div></div>';
   return h;
 }
+/* ===================== v7.6 · OPTIMIZAR =====================
+   Un botón que arma TODO lo mejor posible con la fuerza real que calcula el juego (teamStr: medias, virtudes, roles, química y táctica):
+   1) el mejor rol para cada jugador (el que más suma y, si calza con su virtud, rinde más);
+   2) prueba las 8 formaciones (con la familiaridad que ya tenés en cada una) y en cada una arma el mejor once, mejorándolo cambio por cambio;
+   3) con esa formación prueba los 6 estilos y las 81 combinaciones de instrucciones y se queda con la mejor;
+   4) deja todo aplicado. Si lo que tenías ya era mejor, no toca nada. Solo usa jugadores disponibles (sin lesión ni suspensión). */
+function optRoleBest(p){
+  var R=ROLES6[p.pos]||{},best=null,bs=-9;
+  Object.keys(R).forEach(function(k){var r=R[k],s=r.a+r.d+(r.tr.indexOf(p.t)>=0?.45:0);if(s>bs+1e-9){bs=s;best=k}});
+  return best;
+}
+function optScore(u,xi){
+  var s=teamStr(u,xi),need=needOf(W.fm),cnt={},miss=0;
+  xi.forEach(function(p){cnt[p.pos]=(cnt[p.pos]||0)+1});
+  POSL.forEach(function(P){miss+=Math.abs((cnt[P]||0)-need[P])});
+  return s.att+s.def+.3*s.ovr-6*miss;
+}
+function optXI(u,pref){
+  var xi=bestXI(u,pref),pool=u.sq.map(function(id){return W.pl[id]}).filter(function(p){return p&&avail(p)}),cur=optScore(u,xi),imp=true,g=0;
+  while(imp&&g++<8){
+    imp=false;
+    for(var i=0;i<xi.length;i++){
+      var pos=xi[i].pos;
+      pool.filter(function(p){return p.pos===pos&&xi.indexOf(p)<0}).forEach(function(c){
+        var t=xi.slice();t[i]=c;var sc=optScore(u,t);
+        if(sc>cur+1e-6){cur=sc;xi=t;imp=true}
+      });
+    }
+  }
+  return {xi:xi,sc:cur};
+}
+function userOptimize(){
+  var u=user(),T=txUser();
+  if(u.sq.filter(avail).length<11)return {ok:0,msg:'No hay once jugadores disponibles para optimizar.'};
+  var famSnap=JSON.parse(JSON.stringify(T.fam||{})),prev={fm:W.fm,st:T.st,pr:T.pr,tp:T.tp,wd:T.wd,ln:T.ln,lineup:(u.lineup||[]).slice()},roles={};
+  W.lc={};
+  var x0=bestXI(u,u.lineup),s0=teamStr(u,x0),sc0=optScore(u,x0),oldChem=s0.chem,oldOvr=s0.ovr;
+  function restore(){
+    W.fm=prev.fm;T.st=prev.st;T.pr=prev.pr;T.tp=prev.tp;T.wd=prev.wd;T.ln=prev.ln;u.lineup=prev.lineup;T.fam=JSON.parse(JSON.stringify(famSnap));
+    u.sq.forEach(function(id){var p=W.pl[id];if(p){if(roles[id]==null)delete p.rol;else p.rol=roles[id]}});W.lc={};
+  }
+  u.sq.forEach(function(id){var p=W.pl[id];if(p){roles[id]=p.rol;p.rol=optRoleBest(p)}});
+  /* 1) formación + once */
+  var bf=null,bx=null,bs=-1e9;
+  FMK.forEach(function(f){
+    W.fm=f;T.fam=JSON.parse(JSON.stringify(famSnap));W.lc={};
+    var r=optXI(u,null);
+    if(r.sc>bs+1e-9||(Math.abs(r.sc-bs)<1e-9&&f===prev.fm)){bs=r.sc;bf=f;bx=r.xi}
+  });
+  W.fm=bf;
+  /* 2) estilo e instrucciones */
+  var best={st:T.st,pr:T.pr,tp:T.tp,wd:T.wd,ln:T.ln},bsc=-1e9;
+  STY6_IDS.forEach(function(st){for(var a=0;a<3;a++)for(var b=0;b<3;b++)for(var c=0;c<3;c++)for(var d=0;d<3;d++){
+    T.st=st;T.pr=a;T.tp=b;T.wd=c;T.ln=d;T.fam=JSON.parse(JSON.stringify(famSnap));
+    var sc=optScore(u,bx);if(sc>bsc+1e-9){bsc=sc;best={st:st,pr:a,tp:b,wd:c,ln:d}}
+  }});
+  T.st=best.st;T.pr=best.pr;T.tp=best.tp;T.wd=best.wd;T.ln=best.ln;T.fam=JSON.parse(JSON.stringify(famSnap));
+  /* 3) con la táctica elegida, afino el once una vez más */
+  var fin=optXI(u,bx);
+  if(fin.sc<sc0-1e-6){restore();return {ok:1,msg:'Tu equipo ya estaba optimizado: no cambié nada (media del once '+oldOvr.toFixed(1)+').'}}
+  u.lineup=fin.xi.map(function(p){return p.i});W.lc={};
+  var s1=lu(u).s;
+  return {ok:1,msg:'Optimizado: '+FMS[bf][0]+' · '+STY6[T.st].n+' · química '+s1.chem+' (antes '+oldChem+') · media del once '+s1.ovr.toFixed(1)+' (antes '+oldOvr.toFixed(1)+').'};
+}
 function v6Act(a,d){
   var r=null;
+  if(a==='v6opt'){afterAct(userOptimize());return true}
   if(a==='v6sty')r=v6SetSty(d.v);
   else if(a==='v6ins')r=v6SetIns(d.k,+d.v);
   else if(a==='v6rol')r=v6CycleRole(+d.id);
@@ -8370,7 +8484,7 @@ function viewPlantilla(){
   var ord=function(a,b){return POSL.indexOf(a.pos)-POSL.indexOf(b.pos)||b.o-a.o};
   var out=Object.keys(W.pl).map(function(id){return W.pl[id]}).filter(function(p){return p.own===u.i&&p.c!==u.i});
   var h='<h2>Plantilla</h2><div class="grid stats">'+st('Jugadores',all.length+' / 30')+st('Media del once',lu(u).s.ovr.toFixed(1))+st('Masa salarial',money(wageBill(u)))+st('Límite salarial',money(wageLimit(u)))+st('Mercado',windowOpen()?'Abierto':'Cerrado')+'</div>';
-  h+='<div class="row" style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.75rem"><button class="btn" data-act="bestxi">Poner lo mejor</button><button class="btn ghost" data-act="autofill">Comprar lo que falta</button><button class="btn ghost" data-act="renewall">Renovar los que vencen</button><button class="btn ghost" data-act="autoren">Renovación automática: '+(W.cfg.autoRen?'sí':'no')+'</button></div>';
+  h+='<div class="row" style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.75rem"><button class="btn" data-act="bestxi">Poner lo mejor</button><button class="btn" data-act="v6opt">Optimizar</button><button class="btn ghost" data-act="autofill">Comprar lo que falta</button><button class="btn ghost" data-act="renewall">Renovar los que vencen</button><button class="btn ghost" data-act="autoren">Renovación automática: '+(W.cfg.autoRen?'sí':'no')+'</button></div>';
   h+='<div class="panel" style="margin-top:.75rem"><h3>Formación: '+FMS[userFm()][0]+'</h3>'+fmBtns('userfm',userFm())+'<p class="note">Elegí cómo juega tu equipo. En la cancha de abajo tocás a un jugador y después a otro de la misma posición para cambiarlos; la formación define cuántos defensores, mediocampistas y delanteros juegan.</p></div><div class="panel" style="margin-top:.75rem"><h3>Alineación</h3>'+fxHtml('c')+'</div><div class="panel" style="margin-top:.75rem"><h3>Titulares ('+FMS[userFm()][0]+')</h3>'+ptable(xiP.slice().sort(ord),xi,u)+'</div>';
   h+='<div class="panel" style="margin-top:.75rem"><h3>Suplentes</h3>'+ptable(all.filter(function(p){return xi.indexOf(p.i)<0}).sort(ord),xi,u)+'</div>';
   if(out.length)h+='<div class="panel" style="margin-top:.75rem"><h3>Cedidos a otros clubes</h3><div class="tablewrap"><table><thead><tr><th>Jugador</th><th>Club</th><th class="num">Grl</th></tr></thead><tbody>'+out.map(function(p){return '<tr><td>'+esc(p.n)+'</td><td>'+ct(p.c,20)+'</td><td class="num">'+ovrTag(p.o)+'</td></tr>'}).join('')+'</tbody></table></div><p class="note">Vuelven al terminar la temporada.</p></div>';
@@ -8887,6 +9001,6 @@ window.__P={addSpecialToUser:addSpecialToUser,spFind:spFind,SPECIALS:SPECIALS,st
   wsave:wsave,wload:wload,wstGet:wstGet,SAVE_VER:SAVE_VER,wstSet:wstSet,zpack:zpack,zunpack:zunpack,wparse:wparse,wvalidate:wvalidate,wmigrate:wmigrate,wApplyText:wApplyText,importWorld:importWorld,
   bakPut:bakPut,bakGet:bakGet,bakRefresh:bakRefresh,bakRotate:bakRotate,bakAuto:bakAuto,WKEY:WKEY,render:render,user:user};
 Object.assign(window.__P,{watchFromLM:watchFromLM,startWatch:startWatch,UI:UI,viewAdmin:viewAdmin,wageLimit:wageLimit,wcapPct:wcapPct,v6WageAct:v6WageAct,wageCapPanel:wageCapPanel,userBuy:userBuy,userSignFree:userSignFree,userRenewAll:userRenewAll,uclRaceHtml:uclRaceHtml,uclRaceLines:uclRaceLines,crest:crest,CRESTS:CRESTS,viewLib:viewLib,RETOS:RETOS,chCheck:chCheck,chS:chS,chPoints:chPoints,viewRetos:viewRetos,viewSocios:viewSocios,socUser:socUser,sociosN:sociosN,v6SocAct:v6SocAct,LOGROS:LOGROS,txUser:txUser,chemParts:chemParts,roleOf:roleOf,roleKey:roleKey,v6Act:v6Act,v6CycleRole:v6CycleRole,v6SetSty:v6SetSty,viewTactica:viewTactica,STY6:STY6,CUPS:CUPS,cupName:cupName,supName:supName,cupDef:cupDef,fxHtml:fxHtml,fxTap:fxTap,faceSvg:faceSvg,fmCoords:fmCoords,advance:advance,userSetFm:userSetFm,bestXI:bestXI,needOf:needOf,FMS:FMS,FMK:FMK,userFm:userFm,ntAct:ntAct,ntSet:ntSet,viewPlantilla:viewPlantilla,viewMiSel:viewMiSel,pickXI:pickXI,userToggleStarter:userToggleStarter,lu:lu});
-Object.assign(window.__P,{removeSpecialFromUser:removeSpecialFromUser,simSeasonNoStop:simSeasonNoStop,simBtnOn:simBtnOn,simUltra:simUltra,advance:advance});
+Object.assign(window.__P,{userOptimize:userOptimize,removeSpecialFromUser:removeSpecialFromUser,simSeasonNoStop:simSeasonNoStop,simBtnOn:simBtnOn,simUltra:simUltra,advance:advance});
 })();
 </script>
