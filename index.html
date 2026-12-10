@@ -522,6 +522,11 @@ textarea{width:100%;box-sizing:border-box;border-radius:14px;border:1px solid va
  .pc .grid.two{grid-template-columns:1fr}
 }
 @media(max-width:700px){.pc{--sw:0px}.pc .side{display:none}.pc .nav{display:block}.pc .top{display:flex}}
+/* ---- v7.7 · Modo rendimiento (botón Optimizar): sin desenfoques, animaciones, sombras ni transiciones; más fps y menos batería ---- */
+html.perf *,html.perf *::before,html.perf *::after{animation:none!important;transition:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important;text-shadow:none!important;scroll-behavior:auto!important}
+html.perf .bar,html.perf .nav{background:#222226f2}
+html.perf .modal-bg{background:#000000d6}
+html.perf #ufx{display:none!important}
 @keyframes pqup{from{opacity:0;transform:translateY(10px)}}
 @keyframes pqfade{from{opacity:0}}
 .pq-bg{position:fixed;inset:0;z-index:60;display:grid;align-items:start;justify-items:center;padding-top:14vh;background:#03050acc;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
@@ -2116,7 +2121,7 @@ function endSeason(){
 
 /* ---------- guardado ---------- */
 function wsave(now){
-  if(!now){clearTimeout(wsave._t);wsave._t=setTimeout(function(){wsave(true)},350);return true}
+  if(!now){clearTimeout(wsave._t);wsave._t=setTimeout(function(){wsave(true)},(typeof PERF!=='undefined'&&PERF.on)?1200:350);return true}
   clearTimeout(wsave._t);
   if(!W)return false;
   /* mientras se hace la copia del original v4.5 no se pisa nada */
@@ -4867,7 +4872,7 @@ function startWatch(){
   cancelAnimationFrame(WA.raf);WA.pause=false;
   var M=UI.watchM;if(!M)return;
   var cv=document.getElementById('pitch');if(!cv)return;
-  var DPR=Math.min(2,window.devicePixelRatio||1),CW=800,CH=500;cv.width=CW*DPR;cv.height=CH*DPR;
+  var DPR=(typeof PERF!=='undefined'&&PERF.on)?1:Math.min(2,window.devicePixelRatio||1),CW=800,CH=500;cv.width=CW*DPR;cv.height=CH*DPR;
   var ctx=cv.getContext('2d',PLATFORM==='pcp'?{alpha:false,desynchronized:true}:undefined);ctx.setTransform(DPR,0,0,DPR,0,0);
   var KIT=pickKits(M);
   WFS=[0,1].map(function(s){return fmCoords(M.fm&&M.fm[s])});WFR=[0,1].map(function(s){return fmRoles(M.fm&&M.fm[s])});
@@ -5290,11 +5295,11 @@ function startWatch(){
     /* resplandor de las torres de luz */
     c.globalCompositeOperation='lighter';
     [[-9,-9],[114,-9],[-9,77],[114,77]].forEach(function(L){
-      if(ATM.glow>0&&prj(L[0],L[1],31)){var gr=c.createRadialGradient(PX,PY,1,PX,PY,Math.max(30,PS*14));gr.addColorStop(0,'rgba(255,246,200,'+ATM.glow+')');gr.addColorStop(1,'rgba(255,246,200,0)');c.fillStyle=gr;c.fillRect(PX-260,PY-260,520,520)}});
+      if(ATM.glow>0&&!(typeof PERF!=='undefined'&&PERF.on)&&prj(L[0],L[1],31)){var gr=c.createRadialGradient(PX,PY,1,PX,PY,Math.max(30,PS*14));gr.addColorStop(0,'rgba(255,246,200,'+ATM.glow+')');gr.addColorStop(1,'rgba(255,246,200,0)');c.fillStyle=gr;c.fillRect(PX-260,PY-260,520,520)}});
     c.globalCompositeOperation='source-over';
     if(ATM.rain){c.strokeStyle='rgba(200,215,235,.35)';c.lineWidth=1;c.beginPath();RAIN.forEach(function(r){r[1]+=r[2]*16;r[0]-=r[2]*3;if(r[1]>h+10){r[1]=-10;r[0]=Math.random()*(w+40)}c.moveTo(r[0],r[1]);c.lineTo(r[0]+3*r[2],r[1]-11*r[2])});c.stroke();var fg=c.createLinearGradient(0,0,0,h*.5);fg.addColorStop(0,'rgba(170,190,215,.18)');fg.addColorStop(1,'rgba(170,190,215,0)');c.fillStyle=fg;c.fillRect(0,0,w,h*.5)}
     /* viñeta */
-    var vg=c.createRadialGradient(w/2,h*.52,h*.35,w/2,h*.52,w*.72);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,'+ATM.vig+')');c.fillStyle=vg;c.fillRect(0,0,w,h);
+    if(!(typeof PERF!=='undefined'&&PERF.on)){var vg=c.createRadialGradient(w/2,h*.52,h*.35,w/2,h*.52,w*.72);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,'+ATM.vig+')');c.fillStyle=vg;c.fillRect(0,0,w,h)}
     /* radar */
     var rw=118,rh=76,rx0=w-rw-10,ry0=h-rh-10;
     c.fillStyle='rgba(0,0,0,.55)';rr(c,rx0-4,ry0-4,rw+8,rh+8,9);c.fill();c.fillStyle='#17683a';c.fillRect(rx0,ry0,rw,rh);
@@ -6153,11 +6158,13 @@ window.__PX.m=function(){return {userBuy:userBuy,userSell:userSell,userSignFree:
    Al abrir el juego por primera vez después de actualizar, aparece un cuadro con lo que trae la versión nueva
    y lo que se quitó o cambió. Se muestra una sola vez por versión (queda anotado en este navegador) y se puede
    volver a ver desde Admin. Para la próxima versión: cambiá GAME_VERSION y completá NOVEDADES (nuevo, cambia, quita). */
-var GAME_VERSION='7.6';
+var GAME_VERSION='7.7';
 var NOVEDADES={
-  v:'7.6',
-  t:'Vuelve el botón Optimizar: arma la mejor formación, once, roles y táctica',
+  v:'7.7',
+  t:'Botón Optimizar: toda la app más rápida y fluida',
   nuevo:[
+    '⚡ Optimizar (barra de arriba, menú principal y Admin > Rendimiento): modo rendimiento para toda la app. Apaga desenfoques, animaciones, transiciones, sombras y partículas, baja el visor de partidos a resolución 1x sin resplandores ni viñeta, junta el guardado automático y borra noticias y copias automáticas viejas. Más fps, menos tirones y menos batería. "Quitar optimización" devuelve los efectos. Se recuerda en el dispositivo y no toca nada de tu club.',
+    '--- Versión 7.6 y anteriores ---',
     'Botón Optimizar (en Plantilla y en Táctica y química): prueba las 8 formaciones, arma el mejor once para cada una cambiando jugador por jugador, elige el mejor rol de cada uno (si su virtud calza rinde más) y busca el mejor estilo y las mejores instrucciones entre 486 combinaciones. Usa la fuerza real del juego (medias, virtudes, roles, química y familiaridad con la formación), solo con jugadores sin lesión ni suspensión. Si lo que tenías ya era lo mejor, no toca nada.',
     '--- Versión 7.5 y anteriores ---',
     'Edición Limitada de la Champions (cada 10 años: 2036, 2046...): ahora se juega por eliminatorias con los 8 clubes que más títulos ganaron en los 10 años anteriores. Cuartos de final y semifinales a ida y vuelta; la final es a un partido y, si empatan, se juega la vuelta. Todos los partidos son en cancha neutral. Los cruces salen del ranking de títulos (1.º vs 8.º, 4.º vs 5.º, 2.º vs 7.º, 3.º vs 6.º).',
@@ -6189,6 +6196,8 @@ var NOVEDADES={
     'Socios del club (menú Socios): cantidad de socios, ánimo de la hinchada, 4 cuotas sociales, campañas de captación, ranking de los clubes más populares e historial. Los socios pagan cuota todas las semanas y se van o llegan según resultados, títulos y descensos.'
   ],
   cambia:[
+    'El botón que arma la mejor formación, once y táctica ahora se llama "Optimizar equipo" (Plantilla y Táctica y química). "Optimizar" a secas es el de rendimiento de la app.',
+    '--- Versión 7.6 y anteriores ---',
     'Optimizar cambia formación, once, roles, estilo e instrucciones de una sola vez. Mirá el aviso al terminar: dice la formación elegida, el estilo, la química y la media del once con el antes y el después.',
     '--- Versión 7.5 y anteriores ---',
     'La Edición Limitada dejó de ser una liga de todos contra todos: ahora es una llave de eliminación. Las partidas que ya tenían la edición en curso la terminan con el formato anterior; las siguientes usan el nuevo.',
@@ -6206,6 +6215,8 @@ var NOVEDADES={
     'La química, el estilo y los roles afectan la fuerza del equipo. Los rivales de la IA también tienen estilo y química propios. Las partidas viejas siguen funcionando.'
   ],
   quita:[
+    'Nada se quita en esta versión.',
+    '--- Versión 7.6 y anteriores ---',
     'Nada se quita en esta versión.',
     '--- Versión 7.5 y anteriores ---',
     'Se quita la liga de 8 clubes (7 fechas, todos contra todos) de la Edición Limitada: la reemplazan las eliminatorias.',
@@ -7546,7 +7557,7 @@ function v6CycleRole(id){
 function chemBar(v){return '<div class="cbar" role="progressbar" aria-valuenow="'+v+'" aria-valuemin="0" aria-valuemax="100"><i style="width:'+v+'%"></i></div>'}
 function viewTactica(){
   var u=user(),T=txUser(),xi=bestXI(u,u.lineup),P=chemParts(u,xi,T),s=lu(u).s;
-  var h='<h2>Táctica y química</h2><div class="row" style="margin-bottom:.5rem"><button class="btn" data-act="v6opt">Optimizar</button></div><div class="grid stats">'+st('Química',P.total+' · '+chemLabel(P.total))+st('Estilo',STY6[T.st].n)+st('Formación',FMS[userFm()][0])+st('Media del once',s.ovr.toFixed(1))+'</div>';
+  var h='<h2>Táctica y química</h2><div class="row" style="margin-bottom:.5rem"><button class="btn" data-act="v6opt">Optimizar equipo</button></div><div class="grid stats">'+st('Química',P.total+' · '+chemLabel(P.total))+st('Estilo',STY6[T.st].n)+st('Formación',FMS[userFm()][0])+st('Media del once',s.ovr.toFixed(1))+'</div>';
   h+='<div class="panel" style="margin-top:.75rem"><h3>Química del equipo</h3>'+chemBar(P.total)+'<p class="note" style="margin:.4rem 0 0">Años juntos <b>+'+P.yrs+'</b> · Compatriotas <b>+'+P.nat+'</b> · Familiaridad con la formación <b>+'+P.fam+'</b> · Líderes <b>+'+P.lid+'</b> · Roles que calzan <b>+'+P.fit+'</b>. Con química alta el equipo rinde hasta ~2 puntos más; con química baja, menos. Fichar mucho la baja.</p></div>';
   h+='<div class="panel" style="margin-top:.75rem"><h3>Estilo de juego</h3><div class="subtabs">'+STY6_IDS.map(function(k){return '<button data-act="v6sty" data-v="'+k+'" aria-pressed="'+(T.st===k)+'">'+STY6[k].n+'</button>'}).join('')+'</div><p class="note">'+esc(STY6[T.st].t)+'</p></div>';
   h+='<div class="panel" style="margin-top:.75rem"><h3>Formación</h3>'+fmBtns('userfm',userFm())+'</div>';
@@ -8046,6 +8057,49 @@ function simAdminPanel(){
   return h+'<p class="note">Muestra u oculta el botón "Simular temporada" de la barra de arriba (y de la pestaña Premium en PC Premium). Cuando está activo se frena solo en semifinales, finales y sobornos.</p><div class="row"><button class="btn'+(W.simOn?'':' ghost')+'" data-act="togsim">Simular temporada: '+(W.simOn?'activado':'desactivado')+'</button></div></div>';
 }
 SAVE_VER=8;
+/* ===================== v7.7 · OPTIMIZAR (rendimiento de toda la app) =====================
+   Botón "⚡ Optimizar" (barra de arriba, menú principal y Admin). Pasos:
+   1) Modo rendimiento (se recuerda en este dispositivo): apaga desenfoques, animaciones, transiciones, sombras y partículas;
+      el visor de partidos baja a resolución 1x y sin resplandores ni viñeta; el guardado automático se junta cada 1,2 s en vez de cada 0,35 s.
+   2) Limpia la partida: noticias viejas (deja las últimas 100) y la caché de alineaciones.
+   3) Borra las copias automáticas viejas (deja la más reciente) y vuelve a guardar la partida compacta.
+   Con "Quitar optimización" vuelven los efectos. No toca jugadores, plantel, historia, finanzas ni nada del juego. */
+var PERF={on:false,lite0:null};
+try{PERF.on=localStorage.getItem('potrero_perf')==='1'}catch(e){}
+function perfApply(on){
+  PERF.on=!!on;var h=document.documentElement;
+  if(on){if(PERF.lite0==null)PERF.lite0=h.classList.contains('lite');h.classList.add('perf','lite')}
+  else{h.classList.remove('perf');if(PERF.lite0===false)h.classList.remove('lite');PERF.lite0=null}
+  try{localStorage.setItem('potrero_perf',on?'1':'0')}catch(e){}
+}
+if(PERF.on)perfApply(true);
+function perfBytes(){var n=0;try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);n+=k.length+(localStorage.getItem(k)||'').length}}catch(e){}return n}
+function perfOptimize(){
+  var before=perfBytes(),was=PERF.on,out=[];
+  perfApply(true);
+  var news=0;
+  if(W){
+    if(W.news&&W.news.length>100){news=W.news.length-100;W.news=W.news.slice(0,100)}
+    W.lc={};
+  }
+  var bk=0;
+  try{
+    var autos=(BAK.cache||[]).filter(function(x){return x.id&&/^auto/.test(x.id)}).sort(function(a,b){return b.t-a.t}).slice(1);
+    autos.forEach(function(x){bk++;bakDel(x.id)});
+  }catch(e){}
+  if(W)wsave(true);
+  var after=perfBytes(),kb=Math.max(0,Math.round((before-after)/1024));
+  out.push('efectos pesados apagados, visor liviano y guardado más espaciado');
+  if(news>0)out.push(news+' noticias viejas');
+  if(bk>0)out.push(bk+' copia'+(bk>1?'s':'')+' automática'+(bk>1?'s':'')+' vieja'+(bk>1?'s':''));
+  if(kb>0)out.push('liberé '+kb+' KB de almacenamiento');
+  return {ok:1,msg:'⚡ Optimizado: '+out.join(' · ')+'.'+(was?' (ya estaba en modo rendimiento)':'')};
+}
+function perfRestore(){perfApply(false);return {ok:1,msg:'Efectos completos activados de nuevo.'}}
+function perfPanel(){
+  return '<div class="panel" style="margin-top:.75rem"><h3>Rendimiento</h3><p class="note">Optimizar apaga los desenfoques, animaciones, sombras y partículas, baja la calidad del visor de partidos, ordena el guardado y borra noticias y copias automáticas viejas. Se nota en celulares y equipos lentos: más fps, menos tirones y menos batería. No toca nada de tu club ni de la partida.</p>'+
+    '<div class="row"><button class="btn" data-act="perfopt">⚡ Optimizar'+(PERF.on?' otra vez':'')+'</button>'+(PERF.on?'<button class="btn ghost" data-act="perfoff">Quitar optimización (efectos completos)</button>':'')+'</div><p class="note" style="margin-top:.4rem">Estado: <b>'+(PERF.on?'modo rendimiento activado':'efectos completos')+'</b></p></div>';
+}
 /* ===================== v6.6 · PC PREMIUM =====================
    Solo se activa con PLATFORM==='pcp' (Potrero_PC_Premium.html). Diseño: 40_premium.css (lo inyecta build.py).
    - Buscador rápido (Ctrl+K o "/") para saltar a cualquier sección.
@@ -8413,7 +8467,7 @@ function viewMenu(){
   var cl=CLUBS.filter(function(c){return c.c===WORLD[UI.ns.cc].name}).map(function(c){return [c.n,c.n+' ('+dn(UI.ns.cc,0)+' / nivel '+c.t+')']});
   if(WORLD[UI.ns.cc].id==='ARG')cl.unshift(['Atlético Potrero','Atlético Potrero (tu club élite: grl 89, €600 M)']);
   if(!cl.some(function(x){return x[0]===UI.ns.club}))UI.ns.club=cl[0][0];
-  return '<h2>Menú principal</h2>'+(BAK.issue?'<div class="panel" style="border-color:var(--bad)"><h3>No se pudo abrir tu partida</h3><p>'+esc(BAK.issue)+' Tu archivo original quedó guardado como copia ("Partida que no se pudo abrir"); no se borró nada. Podés restaurar otra copia de la lista.</p></div>':'')+(BAK.cache.length?bakHtml(false):'')+'<div class="grid two">'+
+  return '<h2>Menú principal</h2>'+(BAK.issue?'<div class="panel" style="border-color:var(--bad)"><h3>No se pudo abrir tu partida</h3><p>'+esc(BAK.issue)+' Tu archivo original quedó guardado como copia ("Partida que no se pudo abrir"); no se borró nada. Podés restaurar otra copia de la lista.</p></div>':'')+(BAK.cache.length?bakHtml(false):'')+perfPanel()+'<div class="grid two">'+
    '<div class="panel"><h3>Modo dirigente</h3><p>Dirigí un club en un mundo con 8 países y 3 divisiones por país. Copas nacionales, Intercontinental y Challenger a ida y vuelta, Mundial de Clubes, Mundial Sub-20, Copa del Mundo con tu selección, cantera con subs y fenómenos que aparecen cada año. Los otros clubes compran, venden, cambian de entrenador y compiten solos.</p>'+
    '<div class="form"><label>País<select id="ns_cc" data-ui="ns.cc" data-num="1">'+WORLD.map(function(w,i){return '<option value="'+i+'"'+(i===UI.ns.cc?' selected':'')+'>'+w.name+'</option>'}).join('')+'</select></label>'+
    '<label>Club<select id="ns_club" data-ui="ns.club">'+cl.map(function(o){return '<option value="'+esc(o[0])+'"'+(o[0]===UI.ns.club?' selected':'')+'>'+esc(o[1])+'</option>'}).join('')+'</select></label>'+
@@ -8484,7 +8538,7 @@ function viewPlantilla(){
   var ord=function(a,b){return POSL.indexOf(a.pos)-POSL.indexOf(b.pos)||b.o-a.o};
   var out=Object.keys(W.pl).map(function(id){return W.pl[id]}).filter(function(p){return p.own===u.i&&p.c!==u.i});
   var h='<h2>Plantilla</h2><div class="grid stats">'+st('Jugadores',all.length+' / 30')+st('Media del once',lu(u).s.ovr.toFixed(1))+st('Masa salarial',money(wageBill(u)))+st('Límite salarial',money(wageLimit(u)))+st('Mercado',windowOpen()?'Abierto':'Cerrado')+'</div>';
-  h+='<div class="row" style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.75rem"><button class="btn" data-act="bestxi">Poner lo mejor</button><button class="btn" data-act="v6opt">Optimizar</button><button class="btn ghost" data-act="autofill">Comprar lo que falta</button><button class="btn ghost" data-act="renewall">Renovar los que vencen</button><button class="btn ghost" data-act="autoren">Renovación automática: '+(W.cfg.autoRen?'sí':'no')+'</button></div>';
+  h+='<div class="row" style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.75rem"><button class="btn" data-act="bestxi">Poner lo mejor</button><button class="btn" data-act="v6opt">Optimizar equipo</button><button class="btn ghost" data-act="autofill">Comprar lo que falta</button><button class="btn ghost" data-act="renewall">Renovar los que vencen</button><button class="btn ghost" data-act="autoren">Renovación automática: '+(W.cfg.autoRen?'sí':'no')+'</button></div>';
   h+='<div class="panel" style="margin-top:.75rem"><h3>Formación: '+FMS[userFm()][0]+'</h3>'+fmBtns('userfm',userFm())+'<p class="note">Elegí cómo juega tu equipo. En la cancha de abajo tocás a un jugador y después a otro de la misma posición para cambiarlos; la formación define cuántos defensores, mediocampistas y delanteros juegan.</p></div><div class="panel" style="margin-top:.75rem"><h3>Alineación</h3>'+fxHtml('c')+'</div><div class="panel" style="margin-top:.75rem"><h3>Titulares ('+FMS[userFm()][0]+')</h3>'+ptable(xiP.slice().sort(ord),xi,u)+'</div>';
   h+='<div class="panel" style="margin-top:.75rem"><h3>Suplentes</h3>'+ptable(all.filter(function(p){return xi.indexOf(p.i)<0}).sort(ord),xi,u)+'</div>';
   if(out.length)h+='<div class="panel" style="margin-top:.75rem"><h3>Cedidos a otros clubes</h3><div class="tablewrap"><table><thead><tr><th>Jugador</th><th>Club</th><th class="num">Grl</th></tr></thead><tbody>'+out.map(function(p){return '<tr><td>'+esc(p.n)+'</td><td>'+ct(p.c,20)+'</td><td class="num">'+ovrTag(p.o)+'</td></tr>'}).join('')+'</tbody></table></div><p class="note">Vuelven al terminar la temporada.</p></div>';
@@ -8666,6 +8720,7 @@ function viewAdmin(){
     h+=leaveClubPanel();
     h+=specialsPanel();
     h+=simAdminPanel();
+    h+=perfPanel();
     h+='<div class="panel" style="margin-top:.75rem"><h3>Jugadores de mi plantel</h3><div class="tablewrap"><table><thead><tr><th>Jugador</th><th>Grl</th><th>Pot</th><th>Edad</th><th>Sueldo (M)</th></tr></thead><tbody>'+
       u.sq.map(function(id){return W.pl[id]}).sort(byO).map(function(q){return '<tr><td>'+esc(q.n)+'</td><td><input class="mini" data-wp="pl:'+q.i+':o" type="number" value="'+q.o+'"></td><td><input class="mini" data-wp="pl:'+q.i+':p" type="number" value="'+q.p+'"></td><td><input class="mini" data-wp="pl:'+q.i+':a" type="number" value="'+q.a+'"></td><td><input class="mini" data-wp="pl:'+q.i+':w" data-scale="1000000" type="number" step="0.1" value="'+(q.w/1e6)+'"></td></tr>'}).join('')+'</tbody></table></div></div>';
     h+='<div class="panel" style="margin-top:.75rem"><h3>Copia de seguridad y ajustes</h3><div class="row"><button class="btn ghost" data-act="exportw">Descargar partida</button><label class="btn ghost" style="cursor:pointer;text-transform:none;letter-spacing:0;font-size:15px;font-weight:700">Importar partida<input type="file" id="imp_file" accept=".json,application/json" hidden></label><button class="btn ghost" data-act="togsnd">Sonido del partido: '+(SND.on?'sí':'no')+'</button></div><p class="note">La partida se guarda sola en este dispositivo. Descargá una copia para pasarla a otro dispositivo o para tener respaldo.</p></div>';
@@ -8772,7 +8827,7 @@ function render(){
   if(W){
     var u=user();
     bar='<div class="bar'+(UI.tab!=='inicio'?' compact':'')+'"><div class="who">'+crest(u.n,30)+'<div><b>'+esc(u.n)+'</b><div class="note">Temporada '+W.year+' · fecha '+W.week+' de '+lastWeek()+' · mercado '+(windowOpen()?'abierto':'cerrado')+'</div></div></div>'+
-      '<div class="row">'+(W.wcl?'<button class="btn" data-act="gowc">🏆 Jugar el Mundial</button>':'<button class="btn" data-act="adv" data-n="1">Avanzar fecha</button><button class="btn ghost" data-act="adv" data-n="5">+5 fechas</button>'+(simBtnOn()?'<button class="btn ghost x2" data-act="advseason">'+simBtnLabel()+'</button>':''))+'<button class="btn ghost x2" data-act="togwatch">Ver partidos: '+(UI.watch===false?'no':'sí')+'</button></div><div class="prog"><i style="width:'+Math.round(W.week/lastWeek()*100)+'%"></i></div></div>';
+      '<div class="row">'+(W.wcl?'<button class="btn" data-act="gowc">🏆 Jugar el Mundial</button>':'<button class="btn" data-act="adv" data-n="1">Avanzar fecha</button><button class="btn ghost" data-act="adv" data-n="5">+5 fechas</button>'+(simBtnOn()?'<button class="btn ghost x2" data-act="advseason">'+simBtnLabel()+'</button>':''))+'<button class="btn ghost x2" data-act="perfopt">⚡ '+(PERF.on?'Optimizado':'Optimizar')+'</button><button class="btn ghost x2" data-act="togwatch">Ver partidos: '+(UI.watch===false?'no':'sí')+'</button></div><div class="prog"><i style="width:'+Math.round(W.week/lastWeek()*100)+'%"></i></div></div>';
   }
   if(W&&mgrRetired())bar='';
   if(W&&W.pendB>=0&&!UI.modal&&!mgrRetired())UI.modal={type:'bribe',mi:W.pendB};
@@ -8881,7 +8936,7 @@ document.addEventListener('click',function(e){
   else if(a==='spncancel'){afterAct(spnCancel(d.s));return}
   else if(a==='spnreneg'){afterAct(spnReneg(d.s));return}
   else if(a==='all99'){afterAct(userAll99());return}
-  else if(a.indexOf('pq_')===0){pqAct(a,d);return}else if(a==='addspecial'){afterAct(addSpecialToUser(+d.i));return}else if(a==='rmspecial'){afterAct(removeSpecialFromUser(+d.i));return}else if(a==='togsim'){W.simOn=!W.simOn;afterAct({msg:'Simular temporada '+(W.simOn?'activado':'desactivado')});return}
+  else if(a.indexOf('pq_')===0){pqAct(a,d);return}else if(a==='addspecial'){afterAct(addSpecialToUser(+d.i));return}else if(a==='perfopt'){afterAct(perfOptimize());return}else if(a==='perfoff'){afterAct(perfRestore());return}else if(a==='rmspecial'){afterAct(removeSpecialFromUser(+d.i));return}else if(a==='togsim'){W.simOn=!W.simOn;afterAct({msg:'Simular temporada '+(W.simOn?'activado':'desactivado')});return}
   else if(a==='all99c'){if(!S.player){toast('Todavía no creaste tu jugador.');return}toast(careerAll99(S.player).msg)}
   else if(a==='leaveclub'){var lvc=document.getElementById('lv_club');afterAct(userMoveClub(lvc?lvc.value:''));return}
   else if(a==='mgrretire'){if(!confirm('¿Seguro que querés retirarte como '+(isPres()?'presidente':'DT')+'? Después podés volver a dirigir desde la pantalla de retiro.'))return;afterAct(mgrRetire());return}
@@ -9001,6 +9056,6 @@ window.__P={addSpecialToUser:addSpecialToUser,spFind:spFind,SPECIALS:SPECIALS,st
   wsave:wsave,wload:wload,wstGet:wstGet,SAVE_VER:SAVE_VER,wstSet:wstSet,zpack:zpack,zunpack:zunpack,wparse:wparse,wvalidate:wvalidate,wmigrate:wmigrate,wApplyText:wApplyText,importWorld:importWorld,
   bakPut:bakPut,bakGet:bakGet,bakRefresh:bakRefresh,bakRotate:bakRotate,bakAuto:bakAuto,WKEY:WKEY,render:render,user:user};
 Object.assign(window.__P,{watchFromLM:watchFromLM,startWatch:startWatch,UI:UI,viewAdmin:viewAdmin,wageLimit:wageLimit,wcapPct:wcapPct,v6WageAct:v6WageAct,wageCapPanel:wageCapPanel,userBuy:userBuy,userSignFree:userSignFree,userRenewAll:userRenewAll,uclRaceHtml:uclRaceHtml,uclRaceLines:uclRaceLines,crest:crest,CRESTS:CRESTS,viewLib:viewLib,RETOS:RETOS,chCheck:chCheck,chS:chS,chPoints:chPoints,viewRetos:viewRetos,viewSocios:viewSocios,socUser:socUser,sociosN:sociosN,v6SocAct:v6SocAct,LOGROS:LOGROS,txUser:txUser,chemParts:chemParts,roleOf:roleOf,roleKey:roleKey,v6Act:v6Act,v6CycleRole:v6CycleRole,v6SetSty:v6SetSty,viewTactica:viewTactica,STY6:STY6,CUPS:CUPS,cupName:cupName,supName:supName,cupDef:cupDef,fxHtml:fxHtml,fxTap:fxTap,faceSvg:faceSvg,fmCoords:fmCoords,advance:advance,userSetFm:userSetFm,bestXI:bestXI,needOf:needOf,FMS:FMS,FMK:FMK,userFm:userFm,ntAct:ntAct,ntSet:ntSet,viewPlantilla:viewPlantilla,viewMiSel:viewMiSel,pickXI:pickXI,userToggleStarter:userToggleStarter,lu:lu});
-Object.assign(window.__P,{userOptimize:userOptimize,removeSpecialFromUser:removeSpecialFromUser,simSeasonNoStop:simSeasonNoStop,simBtnOn:simBtnOn,simUltra:simUltra,advance:advance});
+Object.assign(window.__P,{perfOptimize:perfOptimize,perfRestore:perfRestore,PERF:PERF,userOptimize:userOptimize,removeSpecialFromUser:removeSpecialFromUser,simSeasonNoStop:simSeasonNoStop,simBtnOn:simBtnOn,simUltra:simUltra,advance:advance});
 })();
 </script>
