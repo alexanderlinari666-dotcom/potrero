@@ -1,8 +1,6 @@
-<!doctype html>
+ç<!doctype html>
 <html lang="es"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Potrero"><meta name="theme-color" content="#08080a">
-<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Potrero%20Manager%22%2C%22short_name%22%3A%22Potrero%22%2C%22display%22%3A%22standalone%22%2C%22orientation%22%3A%22portrait%22%2C%22background_color%22%3A%22%2308080a%22%2C%22theme_color%22%3A%22%2308080a%22%2C%22start_url%22%3A%22.%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage/svg%2Bxml%2C%253Csvg%2520xmlns%253D%2527http%253A//www.w3.org/2000/svg%2527%2520viewBox%253D%25270%25200%2520192%2520192%2527%253E%253Crect%2520width%253D%2527192%2527%2520height%253D%2527192%2527%2520rx%253D%252740%2527%2520fill%253D%2527%252308080a%2527/%253E%253Ccircle%2520cx%253D%252796%2527%2520cy%253D%252796%2527%2520r%253D%252770%2527%2520fill%253D%2527none%2527%2520stroke%253D%2527%2523f0bd5a%2527%2520stroke-width%253D%25278%2527/%253E%253Ctext%2520x%253D%252796%2527%2520y%253D%2527123%2527%2520font-family%253D%2527Arial%2520Black%252CArial%2527%2520font-size%253D%252784%2527%2520font-weight%253D%2527900%2527%2520text-anchor%253D%2527middle%2527%2520fill%253D%2527%2523f0bd5a%2527%253EP%253C/text%253E%253C/svg%253E%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image/svg%2Bxml%22%7D%5D%7D"><link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20192%20192%27%3E%3Crect%20width%3D%27192%27%20height%3D%27192%27%20rx%3D%2740%27%20fill%3D%27%2308080a%27/%3E%3Ccircle%20cx%3D%2796%27%20cy%3D%2796%27%20r%3D%2770%27%20fill%3D%27none%27%20stroke%3D%27%23f0bd5a%27%20stroke-width%3D%278%27/%3E%3Ctext%20x%3D%2796%27%20y%3D%27123%27%20font-family%3D%27Arial%20Black%2CArial%27%20font-size%3D%2784%27%20font-weight%3D%27900%27%20text-anchor%3D%27middle%27%20fill%3D%27%23f0bd5a%27%3EP%3C/text%3E%3C/svg%3E"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20192%20192%27%3E%3Crect%20width%3D%27192%27%20height%3D%27192%27%20rx%3D%2740%27%20fill%3D%27%2308080a%27/%3E%3Ccircle%20cx%3D%2796%27%20cy%3D%2796%27%20r%3D%2770%27%20fill%3D%27none%27%20stroke%3D%27%23f0bd5a%27%20stroke-width%3D%278%27/%3E%3Ctext%20x%3D%2796%27%20y%3D%27123%27%20font-family%3D%27Arial%20Black%2CArial%27%20font-size%3D%2784%27%20font-weight%3D%27900%27%20text-anchor%3D%27middle%27%20fill%3D%27%23f0bd5a%27%3EP%3C/text%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Potrero</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -527,6 +525,7 @@ html.perf *,html.perf *::before,html.perf *::after{animation:none!important;tran
 html.perf .bar,html.perf .nav{background:#222226f2}
 html.perf .modal-bg{background:#000000d6}
 html.perf #ufx{display:none!important}
+.xmsg{padding:.6rem .8rem;border-radius:12px;background:#ffffff10;border:1px solid currentColor;margin:.7rem 0}
 </style>
 
 <div class="wrap">
@@ -539,7 +538,7 @@ html.perf #ufx{display:none!important}
 
 <script>
 (function(){
-'use strict';var PLATFORM='mobile';
+'use strict';var PLATFORM='web';
 var KEY='potrero_v3';
 var CREST='data:image/png;base64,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';
 var POS=['Arquero','Defensor','Mediocampista','Delantero'];
@@ -6049,7 +6048,7 @@ function xNegHtml(M){
   f+='</div>';
   var ag2=!loan?agentFee(p,M.wage||wageAsk(p),M.years):0;
   if(!loan)f+='<p class="note">Comisión del agente: '+money(ag2)+' · prima '+money(M.bonus)+(free?'':' · total a pagar hoy: '+money(M.fee+M.bonus+ag2))+'. El sueldo mínimo que suele aceptar es cercano a '+money(wageAsk(p))+'.</p>';
-  var msg=M.msg?'<p class="'+(M.ok?'good':'')+'"><b>'+esc(M.msg)+'</b></p>':'';
+  var msg=M.msg?'<p class="xmsg '+(M.ok?'good':'bad')+'"><b>'+esc(M.msg)+'</b></p>':'';
   var bt='<div class="row" style="margin-top:.75rem"><button class="btn" data-act="xdo">'+(free?'Firmar':loan?'Proponer préstamo':'Ofrecer')+'</button>';
   if(M.counter)bt+='<button class="btn ghost" data-act="xctr">Aceptar contraoferta ('+money(M.counter)+')</button>';
   if(M.wageMin)bt+='<button class="btn ghost" data-act="xminw">Subir sueldo a '+money(M.wageMin)+'</button>';
@@ -6068,7 +6067,7 @@ function xSellHtml(M){
   var p=W.pl[M.pid],cl=clauseOf(p);
   var h='<p>Valor de mercado '+money(valueOf(p))+' · lo valoran en '+money(askPrice(p))+(p.so?' · tiene reventa del '+p.so.pct+'% para '+esc(cn(p.so.c)):'')+'.'+(cl?'<br><small class="muted">Cláusula actual: '+money(cl)+'</small>':'')+'</p>';
   h+=M.bids.length?M.bids.map(function(x,i){return '<div class="offer"><div class="who">'+crest(cn(x.c),34)+'<div><b>'+esc(cn(x.c))+'</b><small>'+money(x.fee)+(x.so?' · con reventa '+x.so+'%':'')+'</small></div></div><div class="row"><button class="btn sm" data-act="xsellok" data-i="'+i+'">Aceptar</button><button class="btn ghost sm" data-act="xsellup" data-i="'+i+'">Pedir +10%</button><button class="btn ghost sm" data-act="xsellso" data-i="'+i+'">'+(x.so?'Sin reventa':'Pedir con reventa 10%')+'</button></div></div>'}).join(''):'<p class="muted">Ningún club quiere pagar por él ahora.</p>';
-  if(M.msg)h+='<p><b>'+esc(M.msg)+'</b></p>';
+  if(M.msg)h+='<p class="xmsg bad"><b>'+esc(M.msg)+'</b></p>';
   h+='<div class="row" style="margin-top:.75rem"><button class="btn ghost" data-act="closemodal">Cerrar</button></div>';
   return xModalShell('Vender a '+p.n,h);
 }
@@ -6080,7 +6079,7 @@ function xLoanOutHtml(M){
   var p=W.pl[M.pid];
   var h='<p>Estos clubes quieren a <b>'+esc(p.n)+'</b> ('+p.o+') a préstamo hasta fin de temporada. Te pagan el cargo y se quedan con parte del sueldo.</p>';
   h+=M.sui.length?M.sui.map(function(t,i){return '<div class="offer"><div class="who">'+crest(cn(t.c),34)+'<div><b>'+esc(cn(t.c))+'</b><small>Cargo '+money(t.fee)+' · pagan '+Math.round(t.share*100)+'% del sueldo'+(t.opt===1?' · opción de compra '+money(t.price):t.opt===2?' · obligación de compra '+money(t.price)+' si juega '+t.minApps+' partidos':'')+'</small></div></div><button class="btn sm" data-act="xloanok" data-i="'+i+'">Aceptar</button></div>'}).join(''):'<p class="muted">Nadie lo pide a préstamo ahora.</p>';
-  if(M.msg)h+='<p><b>'+esc(M.msg)+'</b></p>';
+  if(M.msg)h+='<p class="xmsg bad"><b>'+esc(M.msg)+'</b></p>';
   return xModalShell('Ceder a '+p.n,h+'<div class="row" style="margin-top:.75rem"><button class="btn ghost" data-act="closemodal">Cerrar</button></div>');
 }
 function xRenewOpen(pid){
@@ -6092,7 +6091,7 @@ function xRenewHtml(M){
   var h='<p>Contrato actual: '+p.y+' año'+(p.y>1?'s':'')+' · sueldo '+money(p.w)+'<br>Agente: <b>'+esc(agentOf(p).n)+'</b> · carácter <b>'+per+'</b><small class="muted" style="display:block">'+PERS_TIP[per]+'</small></p>';
   h+='<div class="form">'+eurIn('xm_wage','Sueldo anual (€ M)',M.wage,.05)+eurIn('xm_bonus','Prima de renovación (€ M)',M.bonus,.05)+'<label>Años<select id="xm_years">'+optHtml([1,2,3,4,5],M.years,function(v){return v+' año'+(v>1?'s':'')})+'</select></label>'+eurIn('xm_cl','Cláusula de rescisión (€ M)',M.cl,1,'sin cláusula')+'</div>';
   h+='<p class="note">Una cláusula alta protege al jugador de ofertas, pero lo hace más caro de renovar. Si un club la paga, no podés frenar la venta.</p>';
-  if(M.msg)h+='<p class="'+(M.ok?'good':'')+'"><b>'+esc(M.msg)+'</b></p>';
+  if(M.msg)h+='<p class="xmsg '+(M.ok?'good':'bad')+'"><b>'+esc(M.msg)+'</b></p>';
   h+='<div class="row" style="margin-top:.75rem"><button class="btn" data-act="xrenewdo">Renovar</button>'+(M.wageMin?'<button class="btn ghost" data-act="xrenewmin">Subir sueldo a '+money(M.wageMin)+'</button>':'')+'<button class="btn ghost" data-act="closemodal">Cerrar</button></div>';
   return xModalShell('Renovar a '+p.n,h);
 }
@@ -6105,7 +6104,7 @@ function xSwapHtml(M){
   var h='<p>Querés a <b>'+esc(p.n)+'</b> ('+p.o+') de <b>'+esc(s.n)+'</b>. Ellos lo piden en '+money(askPrice(p))+'. Marcá lo que ofrecés; cada jugador se valúa según lo que le sirve a ellos.</p>';
   h+='<div class="tablewrap" style="max-height:240px"><table><thead><tr><th></th><th>Jugador</th><th class="num">Grl</th><th class="num">Edad</th><th class="num">Vale para ellos</th></tr></thead><tbody>'+mine.map(function(q){return '<tr><td><input type="checkbox" class="xsw" data-id="'+q.i+'"'+(M.give.indexOf(q.i)>=0?' checked':'')+'></td><td>'+esc(q.n)+' <span class="tag">'+PAB[q.pos]+'</span></td><td class="num">'+q.o+'</td><td class="num">'+q.a+'</td><td class="num">'+money(swapWorth(q,s))+'</td></tr>'}).join('')+'</tbody></table></div>';
   h+='<div class="form" style="margin-top:.6rem">'+eurIn('xm_cash','Dinero extra (€ M, negativo si te pagan)',M.cash,.5)+'</div><p class="note">Ofrecés en total: <b>'+money(worth)+'</b> para ellos.</p>';
-  if(M.msg)h+='<p class="'+(M.ok?'good':'')+'"><b>'+esc(M.msg)+'</b></p>';
+  if(M.msg)h+='<p class="xmsg '+(M.ok?'good':'bad')+'"><b>'+esc(M.msg)+'</b></p>';
   h+='<div class="row" style="margin-top:.75rem"><button class="btn" data-act="xswapdo">Proponer intercambio</button>'+(M.counter!==undefined?'<button class="btn ghost" data-act="xswapctr">Aceptar: pagar '+money(M.counter)+'</button>':'')+'<button class="btn ghost" data-act="xneg" data-id="'+p.i+'">Volver</button></div>';
   return xModalShell('Intercambio por '+p.n,h,'xm');
 }
@@ -6172,8 +6171,9 @@ XACT.sell=function(d){xSellOpen(+d.id)};
 XACT.renew=function(d){xRenewOpen(+d.id)};
 XACT.loanout=function(d){xLoanOutOpen(+d.id)};
 XACT.xwatch=function(d){var r=mk5Watch(+d.id);toast(r.msg)};
-XACT.xdo=function(){
-  var M=UI.modal;xmRead(M);var p=W.pl[M.pid],r;
+XACT.xdo=function(d,e,keep){
+  /* keep: los botones que ya fijaron el precio o el sueldo (cláusula, contraoferta, sueldo mínimo) no deben volver a leerlo de los campos */
+  var M=UI.modal;if(!keep)xmRead(M);var p=W.pl[M.pid],r;
   var ty=M.kind;
   if(ty==='free')r=userSignFree(M.pid,M.years,{wage:M.wage,bonus:M.bonus,clause:M.cl===''?undefined:M.cl});
   else if(ty==='buy')r=userBuy(M.pid,M.fee,M.years,{wage:M.wage,bonus:M.bonus,sellOn:M.so,clause:M.cl===''?undefined:M.cl});
@@ -6184,9 +6184,13 @@ XACT.xdo=function(){
   if(ty==='loanopt'||ty==='loanob')M.kind='loan';
   xmFinish(r,M);
 };
-XACT.xctr=function(){var M=UI.modal;xmRead(M);M.fee=M.counter;M.counter=0;XACT.xdo()};
-XACT.xminw=function(){var M=UI.modal;xmRead(M);M.wage=M.wageMin;M.wageMin=0;XACT.xdo()};
-XACT.xclause=function(){var M=UI.modal;xmRead(M);M.fee=clauseOf(W.pl[M.pid]);XACT.xdo()};
+XACT.xctr=function(){var M=UI.modal;xmRead(M);M.fee=M.counter;M.counter=0;XACT.xdo(0,0,1)};
+XACT.xminw=function(){var M=UI.modal;xmRead(M);M.wage=M.wageMin;M.wageMin=0;XACT.xdo(0,0,1)};
+XACT.xclause=function(){
+  var M=UI.modal;xmRead(M);M.fee=clauseOf(W.pl[M.pid]);XACT.xdo(0,0,1);
+  /* el club no puede negarse, pero el jugador sí: si solo pide más sueldo, se le sube solo y se cierra el fichaje */
+  if(UI.modal===M&&!M.ok&&M.wageMin){var w0=M.wage;M.wage=M.wageMin;M.wageMin=0;XACT.xdo(0,0,1);if(UI.modal===M&&!M.ok)M.wage=w0;else if(!UI.modal)toast('Pagaste la cláusula y subiste el sueldo a '+money(W.pl[M.pid].w)+' por año.')}
+};
 XACT.xswapopen=function(d){xSwapOpen(+d.id)};
 XACT.xsellok=function(d){var M=UI.modal,b=M.bids[+d.i];var r=userSell(M.pid,b.c,b.fee,{sellOn:b.so});if(r.ok){UI.modal=null;toast(r.msg)}else M.msg=r.msg};
 XACT.xsellup=function(d){
@@ -6229,6 +6233,8 @@ document.addEventListener('click',function(e){
   if(UI.modal&&a!=='xneg'&&a!=='xswapopen')try{if(UI.modal.type==='xneg'||UI.modal.type==='xrenew')xmRead(UI.modal)}catch(x){}
   try{f(t.dataset,e)}catch(err){toast('Error: '+err.message)}
   if(W)wsave();render();
+  /* el aviso de rechazo queda abajo de la ventana: se lleva a la vista para que se vea que algo pasó */
+  if(UI.modal&&UI.modal.msg){var mm=document.querySelector('.modal .xmsg');if(mm)try{mm.scrollIntoView({block:'center'})}catch(x){mm.scrollIntoView()}}
 },true);
 window.__PX=window.__PX||{};
 window.__PX.m=function(){return {userBuy:userBuy,userSell:userSell,userSignFree:userSignFree,userRenew:userRenew,userLoanIn:userLoanIn,userLoanOut:userLoanOut,userSwap:userSwap,userCounterOffer:userCounterOffer,userExerciseOption:userExerciseOption,askPrice:askPrice,fairValue:fairValue,playerView:playerView,wageAsk:wageAsk,clauseOf:clauseOf,hotOf:hotOf,mk5:mk5,mk5Watch:mk5Watch,loanSuitors:loanSuitors,loanApps:loanApps,agentOf:agentOf,persOf:persOf,windowOpen:windowOpen,loanRec:loanRec,mk5Week:mk5Week,xModal:xModal,swapWorth:swapWorth,bids:bids,afterWeek:afterWeek,userAcceptOffer:userAcceptOffer,valueOf:valueOf,demand:demand}};
@@ -6246,7 +6252,9 @@ var NOVEDADES={
     '🏠 Inicio nuevo: tarjeta del club con la caja y 4 indicadores, partido de la fecha con VS y botón grande "Avanzar fecha", avisos con botón (ofertas, contratos por vencer, lesionados, mercado) y 8 accesos rápidos en tarjetas de colores.',
     '🎮 Menú principal nuevo: tarjeta "Empezar partida" con el formulario y tarjetas para Carrera, Online, Logros, Rendimiento, Admin y Créditos.',
     '🧭 Barra de abajo plana con la pestaña activa marcada; el menú "Más" y las ventanas suben desde abajo como una hoja.',
-    '👆 Plantilla con los botones en dos columnas, y pestañas internas (Mercado, Liga) que se deslizan con el dedo.'
+    '👆 Plantilla con los botones en dos columnas, y pestañas internas (Mercado, Liga) que se deslizan con el dedo.',
+    '🛠️ Arreglo: "Pagar la cláusula" no hacía nada (se pisaba el monto con el precio escrito). Ahora ficha al jugador; si pide más sueldo, se le sube solo al mínimo. Lo mismo para "Subir sueldo" y la contraoferta.',
+    '⚠️ Los avisos de rechazo de las negociaciones ahora se ven en un cuadro rojo y la ventana baja hasta ellos.'
   ],
   cambia:[
     'Solo cambia el aspecto en el celular (Mobile y Mobile Mega Ultra Premium). Las reglas, los datos y las partidas guardadas son los mismos.',
